@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart School CMS - SMAN 9 Surabaya</title>
-    <link rel="icon" id="appFavicon" type="image/svg+xml" href="">
+    <link rel="icon" id="appFavicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Crect x='14' y='18' width='36' height='28' rx='4' fill='%23ffffff'/%3E%3Crect x='14' y='24' width='36' height='6' fill='%230ea5e9'/%3E%3Crect x='19' y='35' width='14' height='4' rx='2' fill='%23cbd5e1'/%3E%3Ccircle cx='42' cy='37' r='4' fill='%230284c7'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -963,6 +963,7 @@ const SMAN9_SSO_STORAGE_KEY = 'sman9_sso_auth_token';
 const PORTAL_CONFIG_STORE_KEY = 'sman9_portal_runtime_config';
 
 const SUPABASE_CONFIG = {
+    // Atur URL & Publishable/Anon Key HANYA di sini (tetap pakai tanda kutip "..." dan koma di akhir baris)
     URL: "https://fknhtkvucpywesvjmcsp.supabase.co",
     ANON_KEY: "sb_publishable_PlpoCtMRK1b0cZow7aqWgQ_okHNGUvB",
     PORTAL_URL: "../portal/",
@@ -1012,6 +1013,7 @@ function resolveEffectiveSupabaseConfig() {
 }
 
 const EFFECTIVE_CONFIG = resolveEffectiveSupabaseConfig();
+// Jangan ubah 2 baris di bawah — nilainya otomatis diambil dari SUPABASE_CONFIG di atas
 const SUPABASE_URL = https://fknhtkvucpywesvjmcsp.supabase.co;
 const SUPABASE_ANON_KEY = sb_publishable_PlpoCtMRK1b0cZow7aqWgQ_okHNGUvB;
 
