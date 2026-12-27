@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart School CMS</title>
+    <title>Smart School CMS - SMAN 9 Surabaya</title>
     <link rel="icon" id="appFavicon" type="image/svg+xml" href="">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,17 +11,18 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Library SweetAlert2, Scanner Kamera, SheetJS (Excel/CSV), JsBarcode (Code128), Chart.js & Supabase JS v2 -->
+    <!-- Library SweetAlert2, Scanner Kamera, SheetJS (Excel/CSV), JsBarcode (Code128), Chart.js & Supabase JS v2 (seragam dengan Portal SSO) -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://unpkg.com/html5-qrcode"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
     <style>
         /* =========================================================
            THEME TOKENS — SKY BLUE & LAVENDER PASTEL + FONT POPPINS
+           (Tampilan Asli Smart School Card 100% Dipertahankan)
            ========================================================= */
         :root {
             --font-sans: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -279,6 +280,15 @@
             cursor: pointer; transition: 0.15s ease; flex-shrink: 0; font-size: 0.92rem;
         }
         .btn-toggle-sidebar:hover { background: var(--primary-soft); color: var(--primary-hover); }
+        .btn-portal-topbar {
+            height: 33px; padding: 0 10px; border-radius: 9px;
+            border: 1px solid var(--primary-border); background: var(--bg-sky-tint);
+            color: var(--primary-hover); display: inline-flex;
+            align-items: center; justify-content: center; gap: 5px;
+            font-size: 0.75rem; font-weight: 600; text-decoration: none;
+            cursor: pointer; transition: 0.15s ease; flex-shrink: 0;
+        }
+        .btn-portal-topbar:hover { background: var(--primary-soft); color: var(--primary-hover); }
         .btn-logout-topbar {
             width: 33px; height: 33px; border-radius: 9px;
             border: 1px solid #fecaca; background: #fff5f5;
@@ -364,7 +374,7 @@
             border-radius: 9px; border: 1px solid transparent;
             font-family: inherit; font-size: 0.76rem; font-weight: 600;
             display: inline-flex; align-items: center; justify-content: center; gap: 0.36rem;
-            cursor: pointer; white-space: nowrap;
+            cursor: pointer; white-space: nowrap; text-decoration: none;
             transition: transform 0.12s ease, filter 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
         }
         .ref-btn:active { transform: translateY(1px); }
@@ -379,12 +389,12 @@
             background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
             color: #ffffff; box-shadow: 0 2px 7px rgba(59, 130, 246, 0.28);
         }
-        .ref-btn-stat:hover { filter: brightness(1.06); }
+        .ref-btn-stat:hover { filter: brightness(1.06); color: #ffffff; }
         .ref-btn-barcode {
             background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
             color: #ffffff; box-shadow: 0 2px 7px rgba(6, 182, 212, 0.26);
         }
-        .ref-btn-barcode:hover { filter: brightness(1.05); }
+        .ref-btn-barcode:hover { filter: brightness(1.05); color: #ffffff; }
         .ref-btn-col {
             background: #ffffff; border-color: var(--primary-border); color: var(--primary-btn);
         }
@@ -397,15 +407,15 @@
         .ref-btn-import {
             background: #15803d; color: #ffffff; box-shadow: 0 2px 6px rgba(21, 128, 61, 0.24);
         }
-        .ref-btn-import:hover { background: #166534; }
+        .ref-btn-import:hover { background: #166534; color: #ffffff; }
         .ref-btn-add {
             background: #1d76e8; color: #ffffff; box-shadow: 0 2px 7px rgba(29, 118, 232, 0.26);
         }
-        .ref-btn-add:hover { background: #155ec0; }
+        .ref-btn-add:hover { background: #155ec0; color: #ffffff; }
         .ref-btn-export {
             background: #1e293b; color: #ffffff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
         }
-        .ref-btn-export:hover { background: #0f172a; }
+        .ref-btn-export:hover { background: #0f172a; color: #ffffff; }
 
         .col-toggle-menu {
             min-width: 215px; max-height: 290px; overflow-y: auto;
@@ -734,6 +744,11 @@
             cursor: pointer; transition: 0.15s ease;
         }
         .demo-account-chip:hover { background: #e0f2fe; border-color: #7dd3fc; }
+        .sso-diag-box {
+            background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b;
+            color: #78350f; border-radius: 9px; padding: 8px 10px; font-size: 0.72rem;
+            line-height: 1.4; text-align: left;
+        }
 
         .btn-primary {
             background: linear-gradient(135deg, #0d74e7 0%, #0ea5e9 100%);
@@ -803,7 +818,9 @@
             }
             .topbar { padding: 0.32rem 0.52rem; }
             #pageTitle { font-size: 0.95rem; }
-            .topbar-subtitle { max-width: 52vw; font-size: 0.68rem; }
+            .topbar-subtitle { max-width: 44vw; font-size: 0.68rem; }
+            .btn-portal-topbar span { display: none; }
+            .btn-portal-topbar { width: 33px; padding: 0; }
             .filter-field, .filter-field-wide, .filter-field-date { flex: 1 1 calc(50% - 0.3rem); min-width: 120px; }
             .filter-field-search { flex: 1 1 calc(100% - 76px); min-width: 140px; }
             .filter-field-reset { flex: 0 0 auto; }
@@ -824,13 +841,16 @@
     <!-- Backdrop drawer sidebar mobile (hanya aktif saat sudah login di layar mobile) -->
     <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
 
-    <!-- Login View -->
+    <!-- Login View (Fallback hanya saat Mode Preview, sandbox preview, atau ?local_login=1; tanpa Lupa Password mandiri) -->
     <div id="loginView" class="login-container" style="display: none;">
         <div class="login-box text-center">
             <div class="mb-3">
                 <img id="mainLogoLogin" src="" alt="Logo SSC" class="mx-auto d-block mb-2" style="width: 78px; height: 78px; object-fit: contain;">
                 <h4 class="fw-bold mb-0" style="color: var(--primary-hover);">Smart School Card</h4>
                 <small class="text-muted fw-semibold" style="letter-spacing:0.6px; font-size:0.72rem;">SISTEM INFORMASI KESISWAAN TERPADU</small>
+                <div id="ssoBadgeLogin" class="mt-2" style="display:none;">
+                    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-1" style="font-size:0.7rem;"><i class="fa-solid fa-link me-1"></i>Terhubung Portal SSO SMAN 9</span>
+                </div>
                 <div id="apiErrorBadge" class="badge bg-danger text-white w-100 p-2 mt-2" style="display:none; font-size: 0.72rem; white-space: normal;"></div>
                 <div id="previewModeBanner" class="alert alert-warning border-0 text-start py-2 px-3 mt-2 mb-0" style="display:none; font-size:0.72rem; border-radius:10px;">
                     <div class="fw-bold mb-1"><i class="fa-solid fa-flask me-1"></i>Mode Preview Lokal Aktif</div>
@@ -842,6 +862,7 @@
                         <button type="button" class="demo-account-chip" onclick="fillDemoLogin('sholat','Sholat2026!')">Admin Sholat</button>
                         <button type="button" class="demo-account-chip" onclick="fillDemoLogin('izin','Izin2026!')">Admin Izin</button>
                         <button type="button" class="demo-account-chip" onclick="fillDemoLogin('masjid','Masjid2026!')">Display Masjid</button>
+                        <button type="button" class="demo-account-chip" onclick="fillDemoLogin('walix1','Demo2026!')">Wali X-1</button>
                         <button type="button" class="demo-account-chip" onclick="fillDemoLogin('2026001','2026001')">Siswa Islam (L)</button>
                         <button type="button" class="demo-account-chip" onclick="fillDemoLogin('2026002','2026002')">Siswi Islam (P)</button>
                         <button type="button" class="demo-account-chip" onclick="fillDemoLogin('2026003','2026003')">Siswa Non-Islam</button>
@@ -850,14 +871,20 @@
             </div>
             <form id="loginForm" onsubmit="handleLogin(event)" class="text-start">
                 <div class="mb-2">
-                    <label class="form-label fw-semibold text-secondary small mb-1">Username / NIS</label>
-                    <input type="text" id="logUser" class="form-control bg-light" placeholder="Masukkan Username atau NIS" required autocomplete="username">
+                    <label class="form-label fw-semibold text-secondary small mb-1" id="lblLoginUser">Email / NIS Siswa</label>
+                    <input type="text" id="logUser" class="form-control bg-light" placeholder="Masukkan Email atau NIS" required autocomplete="username" oninput="updateLoginHint()">
+                    <small id="loginEmailHint" class="text-primary d-block mt-1" style="display:none; font-size:0.69rem;"></small>
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold text-secondary small mb-1">Password</label>
                     <input type="password" id="logPass" class="form-control bg-light" placeholder="Masukkan Password" required autocomplete="current-password">
                 </div>
-                <button type="submit" class="btn btn-primary w-100 py-2" id="btnLogin"><i class="fa-solid fa-right-to-bracket me-1"></i>Masuk Aplikasi</button>
+                <button type="submit" class="btn btn-primary w-100 py-2 mb-2" id="btnLogin"><i class="fa-solid fa-right-to-bracket me-1"></i>Masuk Aplikasi</button>
+                <a id="btnBackToPortalLogin" href="../portal/" class="btn btn-outline-primary w-100 py-2 js-portal-link" style="display:none; border-radius:9px; font-weight:600; font-size:0.8rem;"><i class="fa-solid fa-th-large me-1"></i>Kembali ke Portal SSO</a>
+                <div id="ssoDiagBox" class="sso-diag-box mt-2" style="display:none;"></div>
+                <div class="text-center text-muted mt-2" style="font-size:0.71rem;">
+                    Kendala masuk akun? Hubungi <b>Admin / Tata Usaha SMAN 9 Surabaya</b>.
+                </div>
             </form>
         </div>
     </div>
@@ -897,11 +924,12 @@
                 </div>
                 <div class="d-flex align-items-center gap-2 flex-shrink-0">
                     <span id="previewModeTopBadge" class="badge bg-warning bg-opacity-25 text-dark border border-warning px-2 py-1 rounded-pill" style="display:none; font-size:0.67rem;"><i class="fa-solid fa-flask me-1"></i>Mode Preview</span>
-                    <button type="button" class="btn-logout-topbar" onclick="handleLogout()" title="Keluar / Logout"><i class="fa-solid fa-power-off"></i></button>
+                    <a id="btnTopbarPortal" href="../portal/" class="btn-portal-topbar js-portal-link" title="Kembali ke Portal SSO"><i class="fa-solid fa-th-large"></i><span>Portal</span></a>
+                    <button type="button" class="btn-logout-topbar" onclick="handleLogout()" title="Keluar / Logout ke Portal SSO"><i class="fa-solid fa-power-off"></i></button>
                 </div>
             </div>
             <div class="content-body" id="mainContent"></div>
-            <div class="app-footer-credit">@2026 Generated by SMAN 9 Surabaya</div>
+            <div class="app-footer-credit">@2026 Generated by SMAN 9 Surabaya • Terintegrasi Portal SSO</div>
         </div>
     </div>
 
@@ -928,13 +956,64 @@
 
 <script>
 // ==============================================================
-// 1. KONFIGURASI SUPABASE, LOGO SVG EMBLEM, & KONSTANTA
+// 1. KONFIGURASI SUPABASE TERPUSAT + SSO 1 PINTU, LOGO SVG, & KONSTANTA
+//    (storageKey 'sman9_sso_auth_token' wajib identik dengan Portal SSO & SIPENA9)
 // ==============================================================
-// Ganti kedua nilai di bawah dengan Project URL (berhenti di .supabase.co, TANPA /rest/v1!)
-// dan Publishable / Anon Public Key dari Supabase > Project Settings > API Keys.
-// Jangan pernah memakai service_role / secret key di frontend.
-const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SMAN9_SSO_STORAGE_KEY = 'sman9_sso_auth_token';
+const PORTAL_CONFIG_STORE_KEY = 'sman9_portal_runtime_config';
+
+const SUPABASE_CONFIG = {
+    URL: "https://fknhtkvucpywesvjmcsp.supabase.co",
+    ANON_KEY: "sb_publishable_PlpoCtMRK1b0cZow7aqWgQ_okHNGUvB",
+    PORTAL_URL: "../portal/",
+    STUDENT_EMAIL_DOMAIN: "siswa.sman9sby.local",
+    AUTO_REDIRECT_TO_PORTAL: true
+};
+
+// Penyimpanan aman agar tetap berjalan di iframe sandbox (Canvas Preview)
+const memStorage = {};
+function safeStorageGet(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return memStorage[k] || null; }
+}
+function safeStorageSet(k, v) {
+    try { window.localStorage.setItem(k, String(v)); } catch (e) { memStorage[k] = String(v); }
+}
+function safeStorageRemove(k) {
+    try { window.localStorage.removeItem(k); } catch (e) { delete memStorage[k]; }
+}
+const safeAuthStorageAdapter = {
+    getItem: (k) => safeStorageGet(k),
+    setItem: (k, v) => safeStorageSet(k, v),
+    removeItem: (k) => safeStorageRemove(k)
+};
+
+function resolveEffectiveSupabaseConfig() {
+    let url = String(SUPABASE_CONFIG.URL || '').trim().replace(/\/+$/, '');
+    let key = String(SUPABASE_CONFIG.ANON_KEY || '').trim();
+    let domain = String(SUPABASE_CONFIG.STUDENT_EMAIL_DOMAIN || 'siswa.sman9sby.local').trim().replace(/^@/, '');
+    if (/\/rest\/v1$/i.test(url)) url = url.replace(/\/rest\/v1$/i, '');
+
+    // Izinkan override lokal jika Super Admin pernah menyimpan pengaturan di Portal SSO
+    try {
+        const rawPortal = safeStorageGet(PORTAL_CONFIG_STORE_KEY);
+        if (rawPortal) {
+            const parsed = JSON.parse(rawPortal);
+            const pUrl = String(parsed.supabaseUrl || '').trim().replace(/\/+$/, '');
+            const pKey = String(parsed.supabaseAnonKey || '').trim();
+            if (pUrl.startsWith('https://') && pKey) {
+                url = pUrl;
+                key = pKey;
+            }
+            if (parsed.studentEmailDomain) domain = String(parsed.studentEmailDomain).trim().replace(/^@/, '');
+        }
+    } catch (e) {}
+
+    return { url, anonKey: key, studentEmailDomain: domain };
+}
+
+const EFFECTIVE_CONFIG = resolveEffectiveSupabaseConfig();
+const SUPABASE_URL = https://fknhtkvucpywesvjmcsp.supabase.co;
+const SUPABASE_ANON_KEY = sb_publishable_PlpoCtMRK1b0cZow7aqWgQ_okHNGUvB;
 
 const DEFAULT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" width="240" height="220">
   <defs>
@@ -986,7 +1065,7 @@ const NAMA_HARI_INDO = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "
 const NAMA_BULAN_SHORT = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"];
 const NAMA_BULAN_LONG = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
-// Definisi 14 Tabel (1:1 dengan supabase_schema.sql; Siswa tanpa id/tanggal_pendaftaran/tanggal_akhir_berlaku)
+// Definisi 14 Tabel UI SSC (100% dipertahankan seperti versi asli)
 const TABLE_DEFINITIONS = {
     'Users': ['id', 'username', 'password', 'role', 'nama'],
     'Siswa': ['nis', 'uid', 'nama', 'kelas', 'tempat_lahir', 'tanggal_lahir', 'alamat_rumah', 'no_hp', 'jenis_kelamin', 'agama', 'wali_kelas'],
@@ -1003,15 +1082,31 @@ const TABLE_DEFINITIONS = {
     'Izin_Dispensasi': ['id', 'nis', 'nama', 'kelas', 'kategori_dispensasi', 'tgl_mulai', 'tgl_selesai', 'keterangan', 'status_dispensasi'],
     'App_Settings': ['id', 'kunci', 'nilai']
 };
+
+// Pemetaan ke Tabel/View Skema SQL Terpusat SMAN 9 Surabaya
 const TABLE_MAP = {
-    'Users': 'users', 'Siswa': 'siswa', 'Perpus_Buku': 'perpus_buku',
-    'Perpus_Sirkulasi': 'perpus_sirkulasi', 'Perpus_Kunjungan': 'perpus_kunjungan',
-    'Uks_Pelayanan': 'uks_pelayanan', 'Uks_Kesehatan': 'uks_kesehatan',
-    'Uks_Obat': 'uks_obat', 'Sholat_Jadwal': 'sholat_jadwal',
-    'Sholat_Absen': 'sholat_absen', 'Sholat_Izin': 'sholat_izin',
-    'Izin_Pulang': 'izin_pulang', 'Izin_Dispensasi': 'izin_dispensasi',
-    'App_Settings': 'app_settings'
+    'Users': 'core_akun',
+    'Siswa': 'v_siswa_ssc',              // View baca terpusat (JOIN core_kelas)
+    'Perpus_Buku': 'ssc_perpus_buku',
+    'Perpus_Sirkulasi': 'ssc_perpus_sirkulasi',
+    'Perpus_Kunjungan': 'ssc_perpus_kunjungan',
+    'Uks_Pelayanan': 'ssc_uks_pelayanan',
+    'Uks_Kesehatan': 'ssc_uks_kesehatan',
+    'Uks_Obat': 'ssc_uks_obat',
+    'Sholat_Jadwal': 'ssc_sholat_jadwal',
+    'Sholat_Absen': 'ssc_sholat_absen',
+    'Sholat_Izin': 'ssc_sholat_izin',
+    'Izin_Pulang': 'ssc_izin_pulang',
+    'Izin_Dispensasi': 'ssc_izin_dispensasi',
+    'App_Settings': 'ssc_app_settings'
 };
+
+// Tabel tujuan penulisan (Siswa ditulis ke core_siswa; lainnya sama dengan TABLE_MAP)
+const WRITE_TABLE_MAP = {
+    ...TABLE_MAP,
+    'Siswa': 'core_siswa'
+};
+
 const TABLE_DATE_COLUMN_MAP = {
     'Perpus_Sirkulasi': 'tgl_pinjam',
     'Perpus_Kunjungan': 'waktu_kunjungan',
@@ -1023,7 +1118,7 @@ const TABLE_DATE_COLUMN_MAP = {
 };
 const TEXT_SAFE_COLS = new Set(['nis', 'uid', 'no_hp', 'no_induk', 'no_klasifikasi', 'id_buku', 'id']);
 const COLUMN_DESCRIPTIONS = {
-    id: 'Kosongkan untuk tambah baru; isi ID lama untuk update.',
+    id: 'Kosongkan untuk tambah baru; isi ID UUID lama untuk update.',
     nis: 'Wajib unik (tanpa spasi/petik). Kunci utama Data Siswa.',
     uid: 'Nomor kartu RFID / Smart Card (disimpan sebagai teks).',
     nama: 'Nama lengkap siswa atau petugas.',
@@ -1046,22 +1141,31 @@ const COLUMN_DESCRIPTIONS = {
     status: 'Sholat_Absen: Hadir (Tepat Waktu) / Hadir (Terlambat) / Berhalangan / Alpha.'
 };
 
-// Penyimpanan aman agar tetap berjalan di iframe sandbox (Canvas Preview)
-const memStorage = {};
-function safeStorageGet(k) {
-    try { return window.localStorage.getItem(k); } catch (e) { return memStorage[k] || null; }
-}
-function safeStorageSet(k, v) {
-    try { window.localStorage.setItem(k, v); } catch (e) { memStorage[k] = String(v); }
-}
-function safeStorageRemove(k) {
-    try { window.localStorage.removeItem(k); } catch (e) { delete memStorage[k]; }
-}
+// Label tampilan peran untuk SSO
+const ROLE_LABEL_MAP = {
+    super_admin: 'Super Admin',
+    admin: 'Admin SSC',
+    staff: 'Staff',
+    petugas: 'Petugas Umum',
+    tatib: 'Tim Tatib',
+    admin_perpus: 'Admin Perpus',
+    admin_uks: 'Admin UKS',
+    admin_sholat: 'Admin Sholat',
+    admin_izin: 'Admin Izin',
+    display_masjid: 'Display Masjid',
+    walikelas: 'Wali Kelas',
+    siswa: 'Siswa'
+};
 
 // ==============================================================
-// 2. HELPER TANGGAL LOKAL, HARI, AGAMA, KELAS, XSS & SUPABASE
+// 2. HELPER TANGGAL LOKAL, HARI, AGAMA, KELAS, XSS, ROLE,
+//    ADAPTER KOLOM SUPABASE PUSAT, & UTILITAS SSO
 // ==============================================================
 let supabaseClientInstance = null;
+let currentSession = null;
+let isBooting = false;
+let isHandlingManualLogin = false;
+let isRedirectingToPortal = false;
 
 function isSupabaseConfigured() {
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return false;
@@ -1069,28 +1173,97 @@ function isSupabaseConfigured() {
     return /^https?:\/\//i.test(SUPABASE_URL.trim());
 }
 function isPreviewMode() { return !isSupabaseConfigured(); }
+function isLiveSupabase() { return isSupabaseConfigured() && Boolean(getSupabaseClientSafe()); }
+
+function getPortalUrl(extraQuery = '') {
+    let base = String(SUPABASE_CONFIG.PORTAL_URL || '../portal/').trim();
+    if (!base || /^https?:\/\/(www\.)?github\.com\//i.test(base)) base = '../portal/';
+    if (!extraQuery) return base;
+    return base + (base.includes('?') ? '&' : '?') + extraQuery.replace(/^\?/, '');
+}
+
+function isRealDeployedPage() {
+    try {
+        const proto = window.location.protocol;
+        if (proto !== 'http:' && proto !== 'https:') return false;
+        if (window.self !== window.top) return false;
+        if (!window.location.origin || window.location.origin === 'null') return false;
+        return true;
+    } catch (e) { return false; }
+}
+
+function redirectToPortal(extraQuery = '') {
+    if (isRealDeployedPage()) {
+        window.location.replace(getPortalUrl(extraQuery));
+        return true;
+    }
+    return false;
+}
+
+function hasLocalLoginOverride() {
+    try { return new URLSearchParams(window.location.search).get('local_login') === '1'; }
+    catch (e) { return false; }
+}
+
+function updatePortalLinks() {
+    const u = getPortalUrl();
+    document.querySelectorAll('.js-portal-link').forEach(el => { el.href = u; });
+}
+
+function resolveLoginEmail(raw) {
+    const val = String(raw || '').trim().toLowerCase();
+    if (!val) return '';
+    if (val.includes('@')) return val;
+    return val + '@' + (EFFECTIVE_CONFIG.studentEmailDomain || 'siswa.sman9sby.local');
+}
+
+function updateLoginHint() {
+    const hint = document.getElementById('loginEmailHint');
+    if (!hint || !isLiveSupabase()) return;
+    const raw = document.getElementById('logUser').value.trim();
+    if (raw && !raw.includes('@')) {
+        hint.textContent = 'Login sebagai NIS Siswa \u2192 ' + resolveLoginEmail(raw);
+        hint.style.display = 'block';
+    } else {
+        hint.style.display = 'none';
+    }
+}
+
+function showSsoDiag(htmlMsg) {
+    const box = document.getElementById('ssoDiagBox');
+    if (!box) return;
+    if (!htmlMsg) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.innerHTML = htmlMsg;
+    box.style.display = 'block';
+}
 
 function getNormalizedSupabaseUrl() {
-    // Otomatis bersihkan slash akhir maupun path /rest/v1 agar terhindar dari error PGRST125
     let u = String(SUPABASE_URL || '').trim().replace(/\/+$/, '');
-    if (/\/rest\/v1$/i.test(u)) {
-        console.warn('SUPABASE_URL sebaiknya berhenti di .supabase.co tanpa /rest/v1.');
-        u = u.replace(/\/rest\/v1$/i, '');
-    }
+    if (/\/rest\/v1$/i.test(u)) u = u.replace(/\/rest\/v1$/i, '');
     return u;
+}
+
+function getSupabaseClientSafe() {
+    try { return getSupabaseClient(); } catch (e) { return null; }
 }
 
 function getSupabaseClient() {
     if (!isSupabaseConfigured()) throw new Error("SUPABASE_URL & SUPABASE_ANON_KEY belum diisi.");
     if (/supabase\.com\/dashboard/i.test(SUPABASE_URL)) {
-        throw new Error("URL yang dimasukkan adalah URL Dashboard Supabase. Gunakan Project URL berformat https://KODEPROYEK.supabase.co dari menu Project Settings > Data API.");
+        throw new Error("URL yang dimasukkan adalah URL Dashboard Supabase. Gunakan Project URL berformat https://KODEPROYEK.supabase.co.");
     }
     if (!window.supabase || typeof window.supabase.createClient !== 'function') {
         throw new Error("Library Supabase JS gagal dimuat. Periksa koneksi internet.");
     }
     if (!supabaseClientInstance) {
         supabaseClientInstance = window.supabase.createClient(getNormalizedSupabaseUrl(), SUPABASE_ANON_KEY.trim(), {
-            auth: { persistSession: false, autoRefreshToken: false }
+            auth: {
+                storageKey: SMAN9_SSO_STORAGE_KEY,
+                storage: safeAuthStorageAdapter,
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true
+            }
         });
     }
     return supabaseClientInstance;
@@ -1101,10 +1274,491 @@ function getDbTable(sheetName) {
     if (!t || !TABLE_DEFINITIONS[sheetName]) throw new Error("Tabel tidak ditemukan: " + sheetName);
     return t;
 }
-function getPkColumn(sheetName) { return sheetName === 'Siswa' ? 'nis' : 'id'; }
+function getWriteDbTable(sheetName) {
+    const t = WRITE_TABLE_MAP[sheetName];
+    if (!t || !TABLE_DEFINITIONS[sheetName]) throw new Error("Tabel tujuan tidak ditemukan: " + sheetName);
+    return t;
+}
+function getPkColumn(sheetName) {
+    if (sheetName === 'Siswa') return 'nis';
+    if (sheetName === 'App_Settings') return 'key';
+    return 'id';
+}
 function getRowPk(row, sheetName) {
-    const pkCol = getPkColumn(sheetName);
-    return row && row[pkCol] !== undefined && row[pkCol] !== null ? String(row[pkCol]).trim() : '';
+    if (sheetName === 'Siswa') return row && row.nis !== undefined && row.nis !== null ? String(row.nis).trim() : '';
+    if (sheetName === 'App_Settings') return row && (row.kunci || row.key || row.id) ? String(row.kunci || row.key || row.id).trim() : '';
+    return row && row.id !== undefined && row.id !== null ? String(row.id).trim() : '';
+}
+function getDbOrderColumn(sheetName) {
+    if (sheetName === 'Siswa') return 'nis';
+    if (sheetName === 'App_Settings') return 'key';
+    return 'id';
+}
+function hasCreatedAtCol(sheetName) {
+    return sheetName !== 'App_Settings';
+}
+function isValidUuid(val) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(val || '').trim());
+}
+function makeShortCode(prefix = 'K') {
+    const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+    return `${prefix}-${Date.now().toString(36).toUpperCase()}-${rand}`;
+}
+
+// ==============================================================
+// ADAPTER KOLOM OTOMATIS: UI SSC <-> SKEMA SUPABASE PUSAT
+// ==============================================================
+function mapFromDbRow(sheetName, r) {
+    if (!r) return {};
+    const s = (v) => (v === undefined || v === null) ? '' : String(v);
+
+    if (sheetName === 'Siswa') {
+        const jkRaw = normStr(r.jk ?? r.jenis_kelamin);
+        const jkDisp = (jkRaw === 'l' || jkRaw.includes('laki')) ? 'Laki-laki'
+            : ((jkRaw === 'p' || jkRaw.includes('perempuan')) ? 'Perempuan' : s(r.jk ?? r.jenis_kelamin));
+        return {
+            nis: s(r.nis),
+            uid: s(r.uid),
+            nama: s(r.nama),
+            kelas: s(r.kelas),
+            tempat_lahir: s(r.tempat_lahir),
+            tanggal_lahir: s(r.tanggal_lahir),
+            alamat_rumah: s(r.alamat_rumah ?? r.alamat_domisili),
+            no_hp: s(r.no_hp ?? r.wa_siswa),
+            jenis_kelamin: jkDisp,
+            agama: s(r.agama),
+            wali_kelas: s(r.wali_kelas) === '-' ? '' : s(r.wali_kelas),
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Perpus_Buku') {
+        return {
+            id: s(r.id),
+            judul_buku: s(r.judul_buku ?? r.judul),
+            no_induk: s(r.no_induk ?? r.kode_buku),
+            nama_pengarang: s(r.nama_pengarang ?? r.pengarang),
+            nama_penerbit: s(r.nama_penerbit ?? r.penerbit),
+            kota_terbit: s(r.kota_terbit),
+            tahun_terbit: s(r.tahun_terbit ?? r.tahun),
+            jumlah_buku: s(r.jumlah_buku ?? r.stok),
+            no_klasifikasi: s(r.no_klasifikasi ?? r.kategori),
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Perpus_Sirkulasi') {
+        const st = s(r.status);
+        const tglKembali = (normStr(st).includes('kembali') && s(r.tanggal_kembali_aktual))
+            ? s(r.tanggal_kembali_aktual)
+            : s(r.tgl_kembali ?? r.tanggal_kembali_rencana ?? r.tanggal_kembali_aktual);
+        return {
+            id: s(r.id),
+            nis: s(r.nis),
+            nama: s(r.nama),
+            kelas: s(r.kelas),
+            id_buku: s(r.id_buku ?? r.kode_buku),
+            judul_buku: s(r.judul_buku),
+            tgl_pinjam: s(r.tgl_pinjam ?? r.tanggal_pinjam),
+            tgl_kembali: tglKembali,
+            status: st,
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Perpus_Kunjungan') {
+        return {
+            id: s(r.id),
+            nis: s(r.nis),
+            nama: s(r.nama),
+            kelas: s(r.kelas),
+            tujuan_kunjungan: s(r.tujuan_kunjungan ?? r.keperluan),
+            waktu_kunjungan: s(r.waktu_kunjungan ?? r.waktu),
+            keterangan: s(r.keterangan),
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Uks_Pelayanan') {
+        return {
+            id: s(r.id),
+            nis: s(r.nis),
+            nama: s(r.nama),
+            kelas: s(r.kelas),
+            keluhan: s(r.keluhan),
+            penanganan: s(r.penanganan ?? r.tindakan),
+            tgl: s(r.tgl ?? r.waktu),
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Uks_Kesehatan') {
+        return {
+            id: s(r.id),
+            nis: s(r.nis),
+            nama: s(r.nama),
+            kelas: s(r.kelas),
+            tinggi_badan: s(r.tinggi_badan ?? r.tinggi_cm),
+            berat_badan: s(r.berat_badan ?? r.berat_kg),
+            riwayat_penyakit: s(r.riwayat_penyakit),
+            golongan_darah: s(r.golongan_darah ?? r.gol_darah),
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Uks_Obat') {
+        return {
+            id: s(r.id),
+            nama_obat: s(r.nama_obat),
+            stok: s(r.stok),
+            keterangan: s(r.keterangan),
+            kode_obat: s(r.kode_obat),
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Sholat_Jadwal') {
+        return {
+            id: s(r.id),
+            hari: s(r.hari) || 'Setiap Hari',
+            nama_sesi: s(r.nama_sesi ?? r.nama_sholat),
+            jam_mulai: s(r.jam_mulai),
+            jam_selesai: s(r.jam_selesai),
+            kelas_target: s(r.kelas_target) || 'Semua Kelas',
+            nama_imam: s(r.nama_imam),
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Sholat_Absen') {
+        return {
+            id: s(r.id),
+            nis: s(r.nis),
+            nama: s(r.nama),
+            kelas: s(r.kelas),
+            id_sesi: s(r.id_sesi ?? r.nama_sholat),
+            waktu_tap: s(r.waktu_tap ?? r.waktu ?? r.tanggal),
+            status: s(r.status),
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Sholat_Izin') {
+        return {
+            id: s(r.id),
+            nis: s(r.nis),
+            nama: s(r.nama),
+            kelas: s(r.kelas),
+            tgl_mulai: s(r.tgl_mulai ?? r.tanggal),
+            tgl_selesai: s(r.tgl_selesai),
+            keterangan: s(r.keterangan ?? r.alasan),
+            status: s(r.status),
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Izin_Pulang') {
+        return {
+            id: s(r.id),
+            nis: s(r.nis),
+            nama: s(r.nama),
+            kelas: s(r.kelas),
+            alasan: s(r.alasan),
+            tgl_pengajuan: s(r.tgl_pengajuan ?? r.tanggal),
+            jam_mulai: s(r.jam_mulai ?? r.waktu_keluar),
+            status_approval: s(r.status_approval ?? r.status),
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'Izin_Dispensasi') {
+        return {
+            id: s(r.id),
+            nis: s(r.nis),
+            nama: s(r.nama),
+            kelas: s(r.kelas),
+            kategori_dispensasi: s(r.kategori_dispensasi) || 'Lainnya (Sepengetahuan Sekolah)',
+            tgl_mulai: s(r.tgl_mulai ?? r.tanggal),
+            tgl_selesai: s(r.tgl_selesai),
+            keterangan: s(r.keterangan ?? r.keperluan),
+            status_dispensasi: s(r.status_dispensasi ?? r.status) || 'Aktif',
+            created_at: s(r.created_at)
+        };
+    }
+    if (sheetName === 'App_Settings') {
+        return {
+            id: s(r.key ?? r.kunci ?? r.id),
+            kunci: s(r.key ?? r.kunci ?? r.id),
+            nilai: s(r.value ?? r.nilai)
+        };
+    }
+    return Object.assign({}, r);
+}
+
+function mapToDbRow(sheetName, rec, { isUpdate = false } = {}) {
+    const s = (v) => (v === undefined || v === null) ? '' : String(v).trim();
+    const toInt = (v) => { const n = parseInt(String(v ?? '').trim(), 10); return Number.isNaN(n) ? 0 : Math.max(0, n); };
+    const toNumOrNull = (v) => {
+        const clean = String(v ?? '').trim().replace(',', '.');
+        if (!clean) return null;
+        const n = parseFloat(clean);
+        return Number.isNaN(n) ? null : n;
+    };
+    const petugasNama = currentUser ? String(currentUser.nama || '') : '';
+
+    if (sheetName === 'Siswa') {
+        const jkNorm = normStr(rec.jenis_kelamin ?? rec.jk);
+        const jkVal = (jkNorm === 'l' || jkNorm.includes('laki')) ? 'L'
+            : ((jkNorm === 'p' || jkNorm.includes('perempuan')) ? 'P' : s(rec.jenis_kelamin ?? rec.jk));
+        return {
+            nis: stripLeadingQuote(rec.nis),
+            uid: stripLeadingQuote(rec.uid),
+            nama: s(rec.nama),
+            kelas: s(rec.kelas) || null,
+            tempat_lahir: s(rec.tempat_lahir),
+            tanggal_lahir: s(rec.tanggal_lahir),
+            alamat_domisili: s(rec.alamat_rumah ?? rec.alamat_domisili),
+            no_hp: stripLeadingQuote(rec.no_hp),
+            jk: jkVal,
+            agama: s(rec.agama)
+        };
+    }
+
+    const out = {};
+    // Pada insert ke PostgreSQL pusat, biarkan kolom id UUID dikosongkan agar default gen_random_uuid() berjalan
+    if (isValidUuid(rec.id) && !isUpdate) out.id = String(rec.id).trim();
+
+    if (sheetName === 'Perpus_Buku') {
+        const kode = stripLeadingQuote(rec.no_induk || rec.kode_buku);
+        out.kode_buku = kode || makeShortCode('BK');
+        out.judul = s(rec.judul_buku);
+        out.pengarang = s(rec.nama_pengarang);
+        out.penerbit = s(rec.nama_penerbit);
+        out.kota_terbit = s(rec.kota_terbit);
+        out.tahun = s(rec.tahun_terbit);
+        out.stok = toInt(rec.jumlah_buku);
+        out.kategori = stripLeadingQuote(rec.no_klasifikasi);
+        return out;
+    }
+    if (sheetName === 'Perpus_Sirkulasi') {
+        out.nis = stripLeadingQuote(rec.nis);
+        out.nama = s(rec.nama);
+        out.kelas = s(rec.kelas);
+        out.kode_buku = stripLeadingQuote(rec.id_buku);
+        out.judul_buku = s(rec.judul_buku);
+        out.tanggal_pinjam = s(rec.tgl_pinjam) || getLocalDateStr();
+        out.status = s(rec.status) || 'Dipinjam';
+        if (normStr(out.status).includes('kembali')) {
+            out.tanggal_kembali_aktual = s(rec.tgl_kembali) || getLocalDateStr();
+        } else {
+            out.tanggal_kembali_rencana = s(rec.tgl_kembali) || getDefaultReturnDate(7);
+        }
+        out.petugas = petugasNama;
+        return out;
+    }
+    if (sheetName === 'Perpus_Kunjungan') {
+        out.nis = stripLeadingQuote(rec.nis);
+        out.nama = s(rec.nama);
+        out.kelas = s(rec.kelas);
+        out.keperluan = s(rec.tujuan_kunjungan);
+        out.waktu = s(rec.waktu_kunjungan) || getLocalDateTimeStr();
+        out.keterangan = s(rec.keterangan);
+        out.petugas = petugasNama;
+        return out;
+    }
+    if (sheetName === 'Uks_Pelayanan') {
+        out.nis = stripLeadingQuote(rec.nis);
+        out.nama = s(rec.nama);
+        out.kelas = s(rec.kelas);
+        out.keluhan = s(rec.keluhan);
+        out.tindakan = s(rec.penanganan);
+        out.waktu = s(rec.tgl) || getLocalDateStr();
+        out.petugas = petugasNama;
+        return out;
+    }
+    if (sheetName === 'Uks_Kesehatan') {
+        out.nis = stripLeadingQuote(rec.nis);
+        out.nama = s(rec.nama);
+        out.kelas = s(rec.kelas);
+        out.tinggi_cm = toNumOrNull(rec.tinggi_badan);
+        out.berat_kg = toNumOrNull(rec.berat_badan);
+        out.riwayat_penyakit = s(rec.riwayat_penyakit);
+        out.gol_darah = s(rec.golongan_darah);
+        if (!isUpdate) out.tanggal_cek = getLocalDateStr();
+        return out;
+    }
+    if (sheetName === 'Uks_Obat') {
+        if (!isUpdate) out.kode_obat = s(rec.kode_obat) || makeShortCode('OBT');
+        out.nama_obat = s(rec.nama_obat);
+        out.stok = toInt(rec.stok);
+        out.keterangan = s(rec.keterangan);
+        return out;
+    }
+    if (sheetName === 'Sholat_Jadwal') {
+        out.hari = s(rec.hari) || 'Setiap Hari';
+        out.nama_sholat = s(rec.nama_sesi);
+        out.jam_mulai = s(rec.jam_mulai);
+        out.jam_selesai = s(rec.jam_selesai);
+        out.kelas_target = s(rec.kelas_target) || 'Semua Kelas';
+        out.nama_imam = s(rec.nama_imam);
+        out.aktif = true;
+        return out;
+    }
+    if (sheetName === 'Sholat_Absen') {
+        const w = s(rec.waktu_tap) || getLocalDateTimeStr();
+        out.nis = stripLeadingQuote(rec.nis);
+        out.nama = s(rec.nama);
+        out.kelas = s(rec.kelas);
+        out.nama_sholat = s(rec.id_sesi);
+        out.tanggal = normalizeDateStr(w) || getLocalDateStr();
+        out.waktu = w;
+        out.status = s(rec.status) || 'Hadir (Tepat Waktu)';
+        out.petugas = petugasNama;
+        return out;
+    }
+    if (sheetName === 'Sholat_Izin') {
+        out.nis = stripLeadingQuote(rec.nis);
+        out.nama = s(rec.nama);
+        out.kelas = s(rec.kelas);
+        out.tanggal = s(rec.tgl_mulai) || getLocalDateStr();
+        out.tgl_selesai = s(rec.tgl_selesai);
+        out.alasan = s(rec.keterangan);
+        out.status = s(rec.status) || 'Berhalangan';
+        out.petugas = petugasNama;
+        return out;
+    }
+    if (sheetName === 'Izin_Pulang') {
+        out.nis = stripLeadingQuote(rec.nis);
+        out.nama = s(rec.nama);
+        out.kelas = s(rec.kelas);
+        out.alasan = s(rec.alasan);
+        out.tanggal = s(rec.tgl_pengajuan) || getLocalDateStr();
+        out.waktu_keluar = s(rec.jam_mulai);
+        out.status = s(rec.status_approval) || 'Menunggu';
+        out.petugas = petugasNama;
+        return out;
+    }
+    if (sheetName === 'Izin_Dispensasi') {
+        out.nis = stripLeadingQuote(rec.nis);
+        out.nama = s(rec.nama);
+        out.kelas = s(rec.kelas);
+        out.kategori_dispensasi = s(rec.kategori_dispensasi) || 'Lainnya (Sepengetahuan Sekolah)';
+        out.tanggal = s(rec.tgl_mulai) || getLocalDateStr();
+        out.tgl_selesai = s(rec.tgl_selesai);
+        out.keperluan = s(rec.keterangan);
+        out.status = s(rec.status_dispensasi) || 'Aktif';
+        out.petugas = petugasNama;
+        return out;
+    }
+    if (sheetName === 'App_Settings') {
+        return {
+            key: s(rec.kunci || rec.key || rec.id),
+            value: String(rec.nilai ?? rec.value ?? '')
+        };
+    }
+    return rec;
+}
+
+// ==============================================================
+// HELPER HAK AKSES MULTI-ROLE (4 ADMIN KHUSUS, DISPLAY MASJID,
+// WALI KELAS, SISWA, PETUGAS, STAFF, TATIB, ADMIN, SUPER ADMIN)
+// ==============================================================
+function getRoleCodes() {
+    if (!currentUser) return [];
+    if (Array.isArray(currentUser.roleCodes) && currentUser.roleCodes.length > 0) {
+        return currentUser.roleCodes;
+    }
+    // Kompatibilitas Mode Preview (string role tunggal)
+    const r = normStr(currentUser.role);
+    if (r === 'super admin') return ['super_admin', 'admin'];
+    if (r === 'admin perpus') return ['admin_perpus'];
+    if (r === 'admin uks') return ['admin_uks'];
+    if (r === 'admin sholat') return ['admin_sholat'];
+    if (r === 'admin izin') return ['admin_izin'];
+    if (r === 'display masjid') return ['display_masjid'];
+    if (r === 'wali kelas' || r === 'walikelas') return ['walikelas'];
+    if (r === 'siswa') return ['siswa'];
+    return [r.replace(/\s+/g, '_')];
+}
+
+function hasRoleCode(...codes) {
+    const mine = getRoleCodes();
+    if (mine.includes('super_admin')) return true;
+    return codes.some(c => mine.includes(String(c).toLowerCase()));
+}
+
+function isSuperAdmin() {
+    return Boolean(currentUser && (currentUser.isSuperAdmin || getRoleCodes().includes('super_admin')));
+}
+
+function isAnyStaffRole() {
+    return hasRoleCode('admin', 'staff', 'petugas', 'tatib', 'admin_perpus', 'admin_uks', 'admin_sholat', 'admin_izin');
+}
+
+function isDisplayOnly() {
+    if (!currentUser) return false;
+    return getRoleCodes().includes('display_masjid') && !isAnyStaffRole() && !hasRoleCode('walikelas');
+}
+
+function isWaliOnly() {
+    if (!currentUser) return false;
+    return hasRoleCode('walikelas') && !isAnyStaffRole();
+}
+
+function isSiswaOnly() {
+    if (!currentUser) return false;
+    return hasRoleCode('siswa') && !isAnyStaffRole() && !hasRoleCode('walikelas', 'display_masjid');
+}
+
+function canWriteSheet(sheetName) {
+    if (!currentUser) return false;
+    if (isSuperAdmin()) return true;
+    if (sheetName === 'Siswa' || sheetName === 'Users') return false; // Master pusat khusus Super Admin
+    if (sheetName === 'App_Settings') return hasRoleCode('admin', 'staff');
+    if (['Perpus_Buku', 'Perpus_Sirkulasi', 'Perpus_Kunjungan'].includes(sheetName)) {
+        return hasRoleCode('admin', 'staff', 'petugas', 'admin_perpus');
+    }
+    if (['Uks_Pelayanan', 'Uks_Kesehatan', 'Uks_Obat'].includes(sheetName)) {
+        return hasRoleCode('admin', 'staff', 'petugas', 'admin_uks');
+    }
+    if (['Sholat_Jadwal', 'Sholat_Absen', 'Sholat_Izin'].includes(sheetName)) {
+        return hasRoleCode('admin', 'staff', 'petugas', 'admin_sholat');
+    }
+    if (['Izin_Pulang', 'Izin_Dispensasi'].includes(sheetName)) {
+        // Admin Izin memiliki akses penuh Izin Pulang & Kelola Dispensasi
+        return hasRoleCode('admin', 'staff', 'tatib', 'petugas', 'admin_izin');
+    }
+    return false;
+}
+
+function canReadSheet(sheetName) {
+    if (!currentUser) return false;
+    if (isSuperAdmin()) return true;
+    if (sheetName === 'App_Settings') return true;
+    if (sheetName === 'Users') return false;
+    if (isDisplayOnly()) {
+        return ['Siswa', 'Sholat_Jadwal', 'Sholat_Absen', 'Sholat_Izin'].includes(sheetName);
+    }
+    if (sheetName === 'Siswa') return isAnyStaffRole() || hasRoleCode('walikelas', 'siswa');
+    if (sheetName === 'Perpus_Buku' || sheetName === 'Sholat_Jadwal') {
+        return isAnyStaffRole() || hasRoleCode('walikelas', 'siswa');
+    }
+    if (canWriteSheet(sheetName)) return true;
+    if (hasRoleCode('walikelas', 'siswa')) {
+        return [
+            'Perpus_Sirkulasi', 'Perpus_Kunjungan',
+            'Uks_Pelayanan', 'Uks_Kesehatan',
+            'Sholat_Absen', 'Sholat_Izin',
+            'Izin_Pulang', 'Izin_Dispensasi'
+        ].includes(sheetName);
+    }
+    return false;
+}
+
+function canAddOnSheet(sheetName) {
+    if (canWriteSheet(sheetName)) return true;
+    if (!isWaliOnly() && !isDisplayOnly() && hasRoleCode('siswa')) {
+        if (sheetName === 'Izin_Pulang' || sheetName === 'Perpus_Kunjungan') return true;
+        if (sheetName === 'Sholat_Izin') {
+            return isAgamaIslam(currentUser?.agama) && (!currentUser?.jk || isPerempuan(currentUser.jk));
+        }
+    }
+    return false;
+}
+
+function formatRolesBadgeText(roleCodes) {
+    const clean = Array.from(new Set(roleCodes || [])).filter(Boolean);
+    if (clean.includes('super_admin')) return 'Super Admin';
+    return clean.map(c => ROLE_LABEL_MAP[c] || c).join(' • ') || 'Pengguna';
 }
 
 function pad2(n) { return String(n).padStart(2, '0'); }
@@ -1137,6 +1791,8 @@ function stripLeadingZeros(val) {
     return /^\d+$/.test(s) ? (s.replace(/^0+/, '') || '0') : s;
 }
 function isAgamaIslam(val) { return normStr(val) === 'islam'; }
+function isLakiLaki(val) { const s = normStr(val); return s === 'l' || s.includes('laki'); }
+function isPerempuan(val) { const s = normStr(val); return s === 'p' || s.includes('perempuan'); }
 function isBerhalanganStatus(val) {
     const s = normStr(val);
     return s.includes('berhalangan') || s.includes('izin') || s.includes('haid');
@@ -1186,6 +1842,12 @@ function extractSortedKelas(rows) {
     const set = new Set();
     (rows || []).forEach(r => { if (r && r.kelas && String(r.kelas).trim()) set.add(String(r.kelas).trim()); });
     return Array.from(set).sort(compareKelas);
+}
+function getTingkatRomawiFromKelas(kode) {
+    const k = String(kode || '').trim().toUpperCase();
+    if (k.startsWith('12') || k.startsWith('XII')) return 'XII';
+    if (k.startsWith('11') || (k.startsWith('XI') && !k.startsWith('XII'))) return 'XI';
+    return 'X';
 }
 function kelasTargetMatches(kelasTarget, kelasFilter) {
     if (!kelasFilter) return true;
@@ -1294,15 +1956,16 @@ function initDemoDb() {
     const mkSiswa = (obj) => Object.assign({ created_at: nowIso }, obj);
 
     demoDb = {
-        users: [
+        core_akun: [
             mk(1, { username: 'admin', password: 'Demo2026!', role: 'Super Admin', nama: 'Administrator SSC' }),
             mk(2, { username: 'perpus', password: 'Perpus2026!', role: 'Admin Perpus', nama: 'Pustakawan Sekolah' }),
             mk(3, { username: 'uks', password: 'Uks2026!', role: 'Admin UKS', nama: 'Petugas UKS' }),
             mk(4, { username: 'sholat', password: 'Sholat2026!', role: 'Admin Sholat', nama: 'Koordinator Ibadah' }),
             mk(5, { username: 'izin', password: 'Izin2026!', role: 'Admin Izin', nama: 'Guru Piket' }),
-            mk(6, { username: 'masjid', password: 'Masjid2026!', role: 'Display Masjid', nama: 'Display TV Masjid' })
+            mk(6, { username: 'masjid', password: 'Masjid2026!', role: 'Display Masjid', nama: 'Display TV Masjid' }),
+            mk(7, { username: 'walix1', password: 'Demo2026!', role: 'Wali Kelas', nama: 'Arin Novia Shanti, S.Pd', kelas: 'X-1' })
         ],
-        siswa: [
+        v_siswa_ssc: [
             mkSiswa({ nis: '2026001', uid: '0011223344', nama: 'Ahmad Fauzi', kelas: 'X-1', tempat_lahir: 'Surabaya', tanggal_lahir: '2010-03-14', alamat_rumah: 'Jl. Wijaya Kusuma No. 12', no_hp: '081234567001', jenis_kelamin: 'Laki-laki', agama: 'Islam', wali_kelas: 'Arin Novia Shanti, S.Pd' }),
             mkSiswa({ nis: '2026002', uid: '0011223355', nama: 'Siti Aisyah Putri', kelas: 'X-1', tempat_lahir: 'Sidoarjo', tanggal_lahir: '2010-05-22', alamat_rumah: 'Jl. Kusuma Bangsa No. 45', no_hp: '081234567002', jenis_kelamin: 'Perempuan', agama: 'Islam', wali_kelas: 'Arin Novia Shanti, S.Pd' }),
             mkSiswa({ nis: '2026003', uid: '0011223366', nama: 'Daniel Pratama', kelas: 'X-1', tempat_lahir: 'Surabaya', tanggal_lahir: '2010-01-08', alamat_rumah: 'Jl. Ambengan No. 9', no_hp: '081234567003', jenis_kelamin: 'Laki-laki', agama: 'Kristen', wali_kelas: 'Arin Novia Shanti, S.Pd' }),
@@ -1312,40 +1975,40 @@ function initDemoDb() {
             mkSiswa({ nis: '2026007', uid: '0011223400', nama: 'Kevin Wijaya', kelas: 'XII-1', tempat_lahir: 'Malang', tanggal_lahir: '2008-07-11', alamat_rumah: 'Jl. Dharmahusada No. 20', no_hp: '081234567007', jenis_kelamin: 'Laki-laki', agama: '', wali_kelas: 'Dra. Ratna Dewi' }),
             mkSiswa({ nis: '2026008', uid: '0011223411', nama: 'Nabila Zahra', kelas: 'X-2', tempat_lahir: 'Surabaya', tanggal_lahir: '2010-09-30', alamat_rumah: 'Jl. Karang Menjangan No. 5', no_hp: '081234567008', jenis_kelamin: 'Perempuan', agama: 'Islam', wali_kelas: 'Siti Rahmawati, S.Pd' })
         ],
-        perpus_buku: [
+        ssc_perpus_buku: [
             mk(201, { judul_buku: 'Matematika SMA Kelas X', no_induk: 'BK-001', nama_pengarang: 'Dicki Susanto', nama_penerbit: 'Kemendikbud', kota_terbit: 'Jakarta', tahun_terbit: '2024', jumlah_buku: '12', no_klasifikasi: '510' }),
             mk(202, { judul_buku: 'Laskar Pelangi', no_induk: 'BK-002', nama_pengarang: 'Andrea Hirata', nama_penerbit: 'Bentang Pustaka', kota_terbit: 'Yogyakarta', tahun_terbit: '2008', jumlah_buku: '6', no_klasifikasi: '813' }),
             mk(203, { judul_buku: 'Fisika Dasar Modern', no_induk: 'BK-003', nama_pengarang: 'Kanginan', nama_penerbit: 'Erlangga', kota_terbit: 'Jakarta', tahun_terbit: '2023', jumlah_buku: '8', no_klasifikasi: '530' }),
             mk(204, { judul_buku: 'Sejarah Indonesia', no_induk: 'BK-004', nama_pengarang: 'Sardiman', nama_penerbit: 'Kemendikbud', kota_terbit: 'Jakarta', tahun_terbit: '2022', jumlah_buku: '10', no_klasifikasi: '959.8' })
         ],
-        perpus_sirkulasi: [
+        ssc_perpus_sirkulasi: [
             mk(301, { nis: '2026001', nama: 'Ahmad Fauzi', kelas: 'X-1', id_buku: 'BK-001', judul_buku: 'Matematika SMA Kelas X', tgl_pinjam: daysAgo(2), tgl_kembali: nextWeek, status: 'Dipinjam' }),
             mk(302, { nis: '2026002', nama: 'Siti Aisyah Putri', kelas: 'X-1', id_buku: 'BK-002', judul_buku: 'Laskar Pelangi', tgl_pinjam: daysAgo(5), tgl_kembali: daysAgo(1), status: 'Dikembalikan' }),
             mk(303, { nis: '2026004', nama: 'Muhammad Rizki Pratama', kelas: 'XI-1', id_buku: 'BK-003', judul_buku: 'Fisika Dasar Modern', tgl_pinjam: today, tgl_kembali: nextWeek, status: 'Dipinjam' })
         ],
-        perpus_kunjungan: [
+        ssc_perpus_kunjungan: [
             mk(401, { nis: '2026001', nama: 'Ahmad Fauzi', kelas: 'X-1', tujuan_kunjungan: 'Meminjam buku', waktu_kunjungan: `${daysAgo(1)} 09:15:20`, keterangan: 'Referensi ulangan' }),
             mk(402, { nis: '2026008', nama: 'Nabila Zahra', kelas: 'X-2', tujuan_kunjungan: 'Membaca buku di tempat', waktu_kunjungan: `${today} 10:05:11`, keterangan: '' })
         ],
-        uks_pelayanan: [
+        ssc_uks_pelayanan: [
             mk(501, { nis: '2026002', nama: 'Siti Aisyah Putri', kelas: 'X-1', keluhan: 'Pusing ringan', penanganan: 'Istirahat 20 menit & minum teh hangat', tgl: daysAgo(1) }),
             mk(502, { nis: '2026004', nama: 'Muhammad Rizki Pratama', kelas: 'XI-1', keluhan: 'Luka lecet olahraga', penanganan: 'Pembersihan antiseptik & plester', tgl: today })
         ],
-        uks_kesehatan: [
+        ssc_uks_kesehatan: [
             mk(601, { nis: '2026001', nama: 'Ahmad Fauzi', kelas: 'X-1', tinggi_badan: '169', berat_badan: '58', riwayat_penyakit: 'Tidak ada', golongan_darah: 'O' }),
             mk(602, { nis: '2026002', nama: 'Siti Aisyah Putri', kelas: 'X-1', tinggi_badan: '158', berat_badan: '48', riwayat_penyakit: 'Maag ringan', golongan_darah: 'A' })
         ],
-        uks_obat: [
+        ssc_uks_obat: [
             mk(701, { nama_obat: 'Paracetamol 500mg', stok: '45', keterangan: 'Penurun panas & pereda nyeri' }),
             mk(702, { nama_obat: 'Povidone Iodine', stok: '10', keterangan: 'Antiseptik luka luar' }),
             mk(703, { nama_obat: 'Oralit', stok: '24', keterangan: 'Rehidrasi' })
         ],
-        sholat_jadwal: [
+        ssc_sholat_jadwal: [
             mk(801, { hari: 'Setiap Hari', nama_sesi: 'Sesi 1 (Dhuha)', jam_mulai: '07:00', jam_selesai: '08:00', kelas_target: 'Semua Kelas', nama_imam: 'Ust. Ahmad Karim' }),
             mk(802, { hari: 'Setiap Hari', nama_sesi: 'Sesi 2 (Dzuhur)', jam_mulai: '11:45', jam_selesai: '12:45', kelas_target: 'Semua Kelas', nama_imam: 'Ust. Hasan Basri' }),
             mk(803, { hari: 'Jumat', nama_sesi: 'Sholat Jumat', jam_mulai: '11:30', jam_selesai: '13:00', kelas_target: 'Semua Kelas', nama_imam: 'Ust. Zainal Arifin' })
         ],
-        sholat_absen: [
+        ssc_sholat_absen: [
             mk(901, { nis: '2026001', nama: 'Ahmad Fauzi', kelas: 'X-1', id_sesi: 'Sesi 1 (Dhuha)', waktu_tap: `${daysAgo(4)} 07:22:10`, status: 'Hadir (Tepat Waktu)' }),
             mk(902, { nis: '2026002', nama: 'Siti Aisyah Putri', kelas: 'X-1', id_sesi: 'Sesi 1 (Dhuha)', waktu_tap: `${daysAgo(4)} 07:35:04`, status: 'Hadir (Tepat Waktu)' }),
             mk(903, { nis: '2026004', nama: 'Muhammad Rizki Pratama', kelas: 'XI-1', id_sesi: 'Sesi 2 (Dzuhur)', waktu_tap: `${daysAgo(4)} 13:08:50`, status: 'Hadir (Terlambat)' }),
@@ -1369,24 +2032,45 @@ function initDemoDb() {
             mk(921, { nis: '2026004', nama: 'Muhammad Rizki Pratama', kelas: 'XI-1', id_sesi: 'Sesi 2 (Dzuhur)', waktu_tap: `${today} 13:12:45`, status: 'Hadir (Terlambat)' }),
             mk(922, { nis: '2026006', nama: 'Nurul Hidayah', kelas: 'XII-1', id_sesi: 'Sesi 2 (Dzuhur)', waktu_tap: `${today} 12:01:55`, status: 'Berhalangan' })
         ],
-        sholat_izin: [
+        ssc_sholat_izin: [
             mk(1001, { nis: '2026006', nama: 'Nurul Hidayah', kelas: 'XII-1', tgl_mulai: daysAgo(3), tgl_selesai: nextWeek, keterangan: 'Halangan (Haid)', status: 'Berhalangan' })
         ],
-        izin_pulang: [
+        ssc_izin_pulang: [
             mk(1101, { nis: '2026001', nama: 'Ahmad Fauzi', kelas: 'X-1', alasan: 'Latihan Pelatda Atletik', tgl_pengajuan: today, jam_mulai: '11:00', status_approval: 'Menunggu' }),
             mk(1102, { nis: '2026004', nama: 'Muhammad Rizki Pratama', kelas: 'XI-1', alasan: 'Kontrol dokter gigi', tgl_pengajuan: daysAgo(1), jam_mulai: '10:30', status_approval: 'Disetujui' })
         ],
-        izin_dispensasi: [
+        ssc_izin_dispensasi: [
             mk(1201, { nis: '2026001', nama: 'Ahmad Fauzi', kelas: 'X-1', kategori_dispensasi: 'Atlet / Olahraga', tgl_mulai: daysAgo(10), tgl_selesai: '', keterangan: 'Atlet Pelatda — sepengetahuan Wakasek Kesiswaan', status_dispensasi: 'Aktif' })
         ],
-        app_settings: []
+        ssc_app_settings: []
     };
 }
 initDemoDb();
 
 // ==============================================================
-// 4. ENGINE BACKEND TERPADU (17 AKSI — SUPABASE & DEMO MODE)
+// 4. ENGINE BACKEND TERPADU (17 AKSI — SUPABASE PUSAT & DEMO MODE)
 // ==============================================================
+async function syncWaliKelasToCoreKelas(kelasStr, waliNama) {
+    const cleanKelas = String(kelasStr || '').trim();
+    const cleanWali = String(waliNama || '').trim();
+    if (!cleanKelas || !cleanWali || cleanWali === '-' || isPreviewMode()) return;
+    const sb = getSupabaseClient();
+    const { data: ex } = await sb.from('core_kelas').select('kode_kelas, nama_walikelas').ilike('kode_kelas', cleanKelas).maybeSingle();
+    if (ex) {
+        if (String(ex.nama_walikelas || '').trim() !== cleanWali) {
+            await sb.from('core_kelas').update({ nama_walikelas: cleanWali }).eq('kode_kelas', ex.kode_kelas);
+        }
+    } else {
+        await sb.from('core_kelas').insert([{
+            kode_kelas: cleanKelas,
+            tingkat: getTingkatRomawiFromKelas(cleanKelas),
+            nama_kelas: cleanKelas,
+            nama_walikelas: cleanWali,
+            aktif: true
+        }]);
+    }
+}
+
 async function fetchAllRows(sheetName, eqFilters = null, selectCols = null) {
     const tbl = getDbTable(sheetName);
     if (isPreviewMode()) {
@@ -1401,14 +2085,63 @@ async function fetchAllRows(sheetName, eqFilters = null, selectCols = null) {
     }
 
     const sb = getSupabaseClient();
-    const orderCol = getPkColumn(sheetName);
+
+    // Khusus Users: gabungkan core_akun + core_user_roles (hanya Super Admin)
+    if (sheetName === 'Users') {
+        if (!isSuperAdmin()) return [];
+        const [akRes, rlRes] = await Promise.all([
+            sb.from('core_akun').select('id, email, username, nama, nip, nis, no_wa, jabatan, is_active').order('nama', { ascending: true }),
+            sb.from('core_user_roles').select('user_id, app_code, role, scope_type, scope_value, is_active').in('app_code', ['all', 'smart-school-card']).eq('is_active', true)
+        ]);
+        if (akRes.error) throw new Error(formatSupabaseError(akRes.error));
+        if (rlRes.error) throw new Error(formatSupabaseError(rlRes.error));
+        const rolesByUser = new Map();
+        (rlRes.data || []).forEach(r => {
+            if (!rolesByUser.has(r.user_id)) rolesByUser.set(r.user_id, []);
+            rolesByUser.get(r.user_id).push(r);
+        });
+        return (akRes.data || [])
+            .filter(a => rolesByUser.has(a.id))
+            .map(a => {
+                const ur = rolesByUser.get(a.id) || [];
+                const codes = ur.map(r => (r.app_code === 'all' && normStr(r.role) === 'admin') ? 'super_admin' : normStr(r.role));
+                return {
+                    id: a.id,
+                    username: a.email || a.username || a.nis || a.id,
+                    password: '•••••• (SSO)',
+                    role: formatRolesBadgeText(codes),
+                    nama: a.nama || a.email || '-',
+                    email: a.email || '',
+                    nip: a.nip || '',
+                    nis: a.nis || '',
+                    no_wa: a.no_wa || '',
+                    jabatan: a.jabatan || '',
+                    is_active: a.is_active !== false
+                };
+            });
+    }
+
+    const orderCol = getDbOrderColumn(sheetName);
     const cols = selectCols || '*';
     const pageSize = 1000;
     let from = 0;
     let all = [];
     while (true) {
-        let q = sb.from(tbl).select(cols).order('created_at', { ascending: true }).order(orderCol, { ascending: true }).range(from, from + pageSize - 1);
-        if (eqFilters) Object.entries(eqFilters).forEach(([c, v]) => { q = q.eq(c, v); });
+        let q = sb.from(tbl).select(cols);
+        if (hasCreatedAtCol(sheetName)) {
+            q = q.order('created_at', { ascending: true }).order(orderCol, { ascending: true });
+        } else {
+            q = q.order(orderCol, { ascending: true });
+        }
+        q = q.range(from, from + pageSize - 1);
+        if (eqFilters) {
+            Object.entries(eqFilters).forEach(([c, v]) => {
+                // Terjemahkan nama filter UI ke kolom SQL pusat bila berbeda
+                let dbCol = c;
+                if (sheetName === 'App_Settings' && c === 'kunci') dbCol = 'key';
+                q = q.eq(dbCol, v);
+            });
+        }
         const { data, error } = await q;
         if (error) throw new Error(formatSupabaseError(error));
         if (!data || data.length === 0) break;
@@ -1416,55 +2149,47 @@ async function fetchAllRows(sheetName, eqFilters = null, selectCols = null) {
         if (data.length < pageSize) break;
         from += pageSize;
     }
-    const sorted = sortRowsLikeSheets(all, sheetName);
+
+    const mapped = all.map(r => mapFromDbRow(sheetName, r));
+    const sorted = sortRowsLikeSheets(mapped, sheetName);
     return selectCols && selectCols !== '*' ? sorted : sorted.map(r => cleanRowForSheet(r, sheetName));
 }
 
-async function dbInsertRow(sheetName, record) {
-    const tbl = getDbTable(sheetName);
+async function dbInsertRow(sheetName, uiRecord) {
+    const tbl = getWriteDbTable(sheetName);
     if (isPreviewMode()) {
-        demoDb[tbl].push(Object.assign({ created_at: new Date().toISOString() }, record));
+        demoDb[tbl].push(Object.assign({ created_at: new Date().toISOString() }, uiRecord));
         return;
     }
-    const { error } = await getSupabaseClient().from(tbl).insert([record]);
+    const dbRec = mapToDbRow(sheetName, uiRecord, { isUpdate: false });
+    const { error } = await getSupabaseClient().from(tbl).insert([dbRec]);
     if (error) throw new Error(formatSupabaseError(error));
+    if (sheetName === 'Siswa' && uiRecord.kelas && uiRecord.wali_kelas) {
+        await syncWaliKelasToCoreKelas(uiRecord.kelas, uiRecord.wali_kelas);
+    }
 }
 
-async function dbUpdateRow(sheetName, pkVal, record) {
-    const tbl = getDbTable(sheetName);
+async function dbUpdateRow(sheetName, pkVal, uiRecord) {
+    const tbl = getWriteDbTable(sheetName);
     const pkCol = getPkColumn(sheetName);
     if (isPreviewMode()) {
         const idx = demoDb[tbl].findIndex(r => String(r[pkCol]) === String(pkVal));
         if (idx === -1) throw new Error("Data tidak ditemukan untuk diupdate.");
-        demoDb[tbl][idx] = Object.assign({}, demoDb[tbl][idx], record);
+        demoDb[tbl][idx] = Object.assign({}, demoDb[tbl][idx], uiRecord);
         return;
     }
-    const { data, error } = await getSupabaseClient().from(tbl).update(record).eq(pkCol, String(pkVal)).select(pkCol);
+    const dbRec = mapToDbRow(sheetName, uiRecord, { isUpdate: true });
+    delete dbRec.id;
+    const { data, error } = await getSupabaseClient().from(tbl).update(dbRec).eq(pkCol, String(pkVal)).select(pkCol);
     if (error) throw new Error(formatSupabaseError(error));
-    if (!data || data.length === 0) throw new Error("Data tidak ditemukan untuk diupdate.");
-}
-
-async function dbUpsertRows(sheetName, rows) {
-    const tbl = getDbTable(sheetName);
-    const pkCol = getPkColumn(sheetName);
-    if (isPreviewMode()) {
-        rows.forEach(rec => {
-            const idx = demoDb[tbl].findIndex(r => String(r[pkCol]) === String(rec[pkCol]));
-            if (idx > -1) demoDb[tbl][idx] = Object.assign({}, demoDb[tbl][idx], rec);
-            else demoDb[tbl].push(Object.assign({ created_at: new Date().toISOString() }, rec));
-        });
-        return;
-    }
-    const sb = getSupabaseClient();
-    const chunkSize = 250;
-    for (let i = 0; i < rows.length; i += chunkSize) {
-        const { error } = await sb.from(tbl).upsert(rows.slice(i, i + chunkSize), { onConflict: pkCol });
-        if (error) throw new Error(formatSupabaseError(error));
+    if (!data || data.length === 0) throw new Error("Data tidak ditemukan atau Anda tidak memiliki izin mengubah baris ini.");
+    if (sheetName === 'Siswa' && uiRecord.kelas && uiRecord.wali_kelas) {
+        await syncWaliKelasToCoreKelas(uiRecord.kelas, uiRecord.wali_kelas);
     }
 }
 
 async function dbDeleteRow(sheetName, pkVal) {
-    const tbl = getDbTable(sheetName);
+    const tbl = getWriteDbTable(sheetName);
     const pkCol = getPkColumn(sheetName);
     if (isPreviewMode()) {
         const before = demoDb[tbl].length;
@@ -1472,14 +2197,21 @@ async function dbDeleteRow(sheetName, pkVal) {
         if (demoDb[tbl].length === before) throw new Error("Data tidak ditemukan.");
         return 1;
     }
+    if (sheetName === 'Users') {
+        if (!isSuperAdmin()) throw new Error('Hanya Super Admin yang dapat mencabut akses pengguna.');
+        if (String(pkVal) === String(currentUser?.id)) throw new Error('Akun Super Admin yang sedang aktif tidak boleh dihapus.');
+        const { error } = await getSupabaseClient().from('core_user_roles').delete().eq('user_id', String(pkVal)).eq('app_code', 'smart-school-card');
+        if (error) throw new Error(formatSupabaseError(error));
+        return 1;
+    }
     const { data, error } = await getSupabaseClient().from(tbl).delete().eq(pkCol, String(pkVal)).select(pkCol);
     if (error) throw new Error(formatSupabaseError(error));
-    if (!data || data.length === 0) throw new Error("Data tidak ditemukan.");
+    if (!data || data.length === 0) throw new Error("Data tidak ditemukan atau akses ditolak.");
     return data.length;
 }
 
 async function dbBulkDeleteRows(sheetName, pkList) {
-    const tbl = getDbTable(sheetName);
+    const tbl = getWriteDbTable(sheetName);
     const pkCol = getPkColumn(sheetName);
     const unique = Array.from(new Set((pkList || []).map(x => String(x).trim()).filter(Boolean)));
     if (unique.length === 0) return 0;
@@ -1490,6 +2222,14 @@ async function dbBulkDeleteRows(sheetName, pkList) {
         return before - demoDb[tbl].length;
     }
     const sb = getSupabaseClient();
+    if (sheetName === 'Users') {
+        if (!isSuperAdmin()) throw new Error('Hanya Super Admin yang dapat mencabut akses massal.');
+        const safeIds = unique.filter(id => id !== String(currentUser?.id));
+        if (!safeIds.length) return 0;
+        const { error } = await sb.from('core_user_roles').delete().in('user_id', safeIds).eq('app_code', 'smart-school-card');
+        if (error) throw new Error(formatSupabaseError(error));
+        return safeIds.length;
+    }
     let count = 0;
     const chunkSize = 200;
     for (let i = 0; i < unique.length; i += chunkSize) {
@@ -1505,23 +2245,61 @@ async function sbLoginUser(formData) {
     try {
         const rawUser = String(formData.username ?? '');
         const rawPass = String(formData.password ?? '');
-        const users = await fetchAllRows('Users', { username: rawUser, password: rawPass });
-        if (users.length > 0) {
-            return { success: true, user: { username: users[0].username, role: users[0].role, nama: users[0].nama } };
-        }
-        const trimUser = rawUser.trim();
-        const trimPass = rawPass.trim();
-        if (trimUser && trimUser === trimPass) {
-            const siswaRows = await fetchAllRows('Siswa', { nis: trimUser });
-            if (siswaRows.length > 0) {
-                const s = siswaRows[0];
+
+        if (isPreviewMode()) {
+            const users = await fetchAllRows('Users', { username: rawUser, password: rawPass });
+            if (users.length > 0) {
+                const u = users[0];
+                const roleCode = normStr(u.role).replace(/\s+/g, '_');
                 return {
                     success: true,
-                    user: { username: s.nis, role: 'Siswa', nama: s.nama, kelas: s.kelas, jk: s.jenis_kelamin, agama: s.agama || '' }
+                    user: {
+                        username: u.username,
+                        role: u.role,
+                        roleCodes: roleCode === 'super_admin' ? ['super_admin', 'admin'] : [roleCode],
+                        isSuperAdmin: roleCode === 'super_admin',
+                        kelasScopes: u.kelas ? [u.kelas] : [],
+                        nama: u.nama
+                    }
                 };
             }
+            const trimUser = rawUser.trim();
+            const trimPass = rawPass.trim();
+            if (trimUser && trimUser === trimPass) {
+                const siswaRows = await fetchAllRows('Siswa', { nis: trimUser });
+                if (siswaRows.length > 0) {
+                    const s = siswaRows[0];
+                    return {
+                        success: true,
+                        user: {
+                            username: s.nis,
+                            role: 'Siswa',
+                            roleCodes: ['siswa'],
+                            isSuperAdmin: false,
+                            kelasScopes: [],
+                            nama: s.nama,
+                            kelas: s.kelas,
+                            jk: s.jenis_kelamin,
+                            agama: s.agama || ''
+                        }
+                    };
+                }
+            }
+            return { success: false, message: 'Username atau Password salah!' };
         }
-        return { success: false, message: 'Username atau Password salah!' };
+
+        // Mode SSO Live: autentikasi ke Supabase Auth memakai email guru atau <NIS>@siswa.sman9sby.local
+        const sb = getSupabaseClient();
+        const email = resolveLoginEmail(rawUser);
+        const { data, error } = await sb.auth.signInWithPassword({ email, password: rawPass });
+        if (error) return { success: false, message: error.message || 'Email/NIS atau Password salah!' };
+        const built = await buildUserFromSsoContext(data.session);
+        if (!built.ok) {
+            await sb.auth.signOut().catch(() => {});
+            return { success: false, message: built.message };
+        }
+        currentSession = data.session;
+        return { success: true, user: built.user };
     } catch (e) { return { success: false, message: formatSupabaseError(e) }; }
 }
 
@@ -1536,33 +2314,46 @@ async function sbGetAppSettings() {
 
 async function sbSaveAppSetting(kunci, nilai) {
     try {
-        const rows = await fetchAllRows('App_Settings', { kunci: String(kunci || '') });
         const val = String(nilai ?? '');
-        if (rows.length > 0) await dbUpdateRow('App_Settings', rows[0].id, { kunci: String(kunci), nilai: val });
-        else await dbInsertRow('App_Settings', { id: generateUniqueId(), kunci: String(kunci), nilai: val });
+        if (isPreviewMode()) {
+            const rows = await fetchAllRows('App_Settings', { kunci: String(kunci || '') });
+            if (rows.length > 0) await dbUpdateRow('App_Settings', rows[0].id, { kunci: String(kunci), nilai: val });
+            else await dbInsertRow('App_Settings', { id: generateUniqueId(), kunci: String(kunci), nilai: val });
+        } else {
+            const { error } = await getSupabaseClient()
+                .from('ssc_app_settings')
+                .upsert({ key: String(kunci), value: val }, { onConflict: 'key' });
+            if (error) throw new Error(formatSupabaseError(error));
+        }
         return { success: true, message: 'Logo & Pengaturan berhasil disimpan!' };
     } catch (e) { return { success: false, message: formatSupabaseError(e) }; }
 }
 
 async function sbGetAllData(sheetName, user = null) {
     try {
+        if (!canReadSheet(sheetName)) {
+            return { success: true, data: [], headers: (TABLE_DEFINITIONS[sheetName] || []).slice(), availableClasses: [] };
+        }
         const headers = TABLE_DEFINITIONS[sheetName] || [];
         let cleanedData = await fetchAllRows(sheetName);
         let availableClasses = [];
 
-        if (user && user.role !== 'Siswa') {
+        if (user && !isSiswaOnly()) {
             if (sheetName === 'Siswa') {
                 availableClasses = extractSortedKelas(cleanedData);
-            } else {
+            } else if (canReadSheet('Siswa')) {
                 const siswaRows = await fetchAllRows('Siswa');
                 const classSet = new Set(extractSortedKelas(siswaRows));
                 extractSortedKelas(cleanedData).forEach(k => classSet.add(k));
                 availableClasses = Array.from(classSet).sort(compareKelas);
+            } else {
+                availableClasses = extractSortedKelas(cleanedData);
             }
         }
 
         if (sheetName === 'Perpus_Buku') {
-            const sirkList = await fetchAllRows('Perpus_Sirkulasi');
+            let sirkList = [];
+            try { if (canReadSheet('Perpus_Sirkulasi')) sirkList = await fetchAllRows('Perpus_Sirkulasi'); } catch (e) {}
             cleanedData = cleanedData.map(b => {
                 const sum = getBookLoanSummary(b, sirkList);
                 b._sedang_dipinjam = sum.sedang_dipinjam;
@@ -1574,7 +2365,8 @@ async function sbGetAllData(sheetName, user = null) {
         }
 
         if (sheetName === 'Perpus_Sirkulasi') {
-            const bukuList = await fetchAllRows('Perpus_Buku');
+            let bukuList = [];
+            try { if (canReadSheet('Perpus_Buku')) bukuList = await fetchAllRows('Perpus_Buku'); } catch (e) {}
             const bMap = {};
             bukuList.forEach(b => {
                 if (b.no_induk) bMap[normStr(b.no_induk)] = b.judul_buku;
@@ -1587,7 +2379,8 @@ async function sbGetAllData(sheetName, user = null) {
         }
 
         if (sheetName === 'Izin_Pulang') {
-            const dispList = await fetchAllRows('Izin_Dispensasi');
+            let dispList = [];
+            try { if (canReadSheet('Izin_Dispensasi')) dispList = await fetchAllRows('Izin_Dispensasi'); } catch (e) {}
             cleanedData = cleanedData.map(row => {
                 const m = findActiveDispensasi(dispList, row.nis, row.tgl_pengajuan);
                 row._has_dispensasi = Boolean(m);
@@ -1596,7 +2389,16 @@ async function sbGetAllData(sheetName, user = null) {
             });
         }
 
-        if (user && user.role === 'Siswa' && headers.includes('nis')) {
+        // Di Mode Preview, terapkan penyaringan kelas Wali Kelas & NIS Siswa seperti RLS Supabase
+        if (isPreviewMode() && user) {
+            if (isWaliOnly() && Array.isArray(user.kelasScopes) && user.kelasScopes.length > 0 && headers.includes('kelas')) {
+                const scopeSet = new Set(user.kelasScopes.map(normStr));
+                cleanedData = cleanedData.filter(r => scopeSet.has(normStr(r.kelas)));
+            } else if (isSiswaOnly() && headers.includes('nis')) {
+                const t = String(user.username).trim();
+                cleanedData = cleanedData.filter(r => String(r.nis).trim() === t);
+            }
+        } else if (user && isSiswaOnly() && headers.includes('nis')) {
             const t = String(user.username).trim();
             cleanedData = cleanedData.filter(r => String(r.nis).trim() === t);
         }
@@ -1610,6 +2412,27 @@ async function sbGetAllData(sheetName, user = null) {
 
 async function sbSaveData(sheetName, rawFormData) {
     try {
+        // Khusus Kelola Akun di mode SSO Live -> perbarui via RPC core_admin_update_akun
+        if (sheetName === 'Users' && !isPreviewMode()) {
+            if (!isSuperAdmin()) throw new Error('Hanya Super Admin yang dapat mengelola akun pengguna.');
+            const uid = String(rawFormData.id || '').trim();
+            if (!isValidUuid(uid)) {
+                throw new Error('Penambahan akun Auth baru dilakukan dari Portal SSO -> Akun & Role -> Buat Akun Massal (Auth).');
+            }
+            const { error } = await getSupabaseClient().rpc('core_admin_update_akun', {
+                p_user_id: uid,
+                p_nama: String(rawFormData.nama || '').trim(),
+                p_username: null,
+                p_nip: rawFormData.nip ? String(rawFormData.nip).trim() : null,
+                p_nis: rawFormData.nis ? String(rawFormData.nis).trim() : null,
+                p_no_wa: String(rawFormData.no_wa || '').trim(),
+                p_jabatan: String(rawFormData.jabatan || '').trim(),
+                p_is_active: true
+            });
+            if (error) throw new Error(formatSupabaseError(error));
+            return { success: true, message: 'Identitas akun berhasil diperbarui! Untuk mengubah role, gunakan Portal SSO.' };
+        }
+
         const headers = TABLE_DEFINITIONS[sheetName];
         const formData = Object.assign({}, rawFormData || {});
         const isSiswa = sheetName === 'Siswa';
@@ -1625,12 +2448,26 @@ async function sbSaveData(sheetName, rawFormData) {
                 const exist = await fetchAllRows('Siswa', { nis: formData.nis });
                 if (exist.length > 0) throw new Error(`NIS "${formData.nis}" sudah terdaftar! Gunakan NIS unik atau edit baris tersebut.`);
             }
-        } else {
+        } else if (isPreviewMode()) {
             formData.id = isUpdate ? String(formData.id).trim() : generateUniqueId();
+        } else {
+            formData.id = isUpdate ? String(formData.id).trim() : '';
         }
 
-        // Sinkronisasi otomatis siswa & validasi agama Islam khusus menu Sholat
-        if (formData.nis && sheetName !== 'Siswa') {
+        // Untuk Siswa: paksa NIS/Nama/Kelas/Status sesuai akun sendiri (cocok dengan RLS!)
+        if (!canWriteSheet(sheetName) && hasRoleCode('siswa') && sheetName !== 'Siswa') {
+            formData.nis = currentUser.username;
+            formData.nama = currentUser.nama;
+            formData.kelas = currentUser.kelas || '';
+            if (sheetName === 'Sholat_Izin') {
+                if (!isAgamaIslam(currentUser.agama)) {
+                    throw new Error('Menu Izin Berhalangan Sholat hanya untuk siswi beragama Islam.');
+                }
+                formData.status = 'Berhalangan';
+            }
+            if (sheetName === 'Izin_Pulang') formData.status_approval = 'Menunggu';
+        } else if (formData.nis && sheetName !== 'Siswa' && canReadSheet('Siswa')) {
+            // Sinkronisasi otomatis siswa & validasi agama Islam khusus menu Sholat
             const siswaList = await fetchAllRows('Siswa');
             const siswa = findSiswaInList(siswaList, formData.nis);
             if (siswa) {
@@ -1678,10 +2515,12 @@ async function sbSaveData(sheetName, rawFormData) {
         else await dbInsertRow(sheetName, record);
 
         let extraMsg = '';
-        if (sheetName === 'Izin_Pulang' && record.nis) {
-            const dispList = await fetchAllRows('Izin_Dispensasi');
-            const m = findActiveDispensasi(dispList, record.nis, record.tgl_pengajuan);
-            if (m) extraMsg = ` (Siswa tercatat Dispensasi Aktif: ${m.kategori_dispensasi} — sudah sepengetahuan sekolah)`;
+        if (sheetName === 'Izin_Pulang' && record.nis && canReadSheet('Izin_Dispensasi')) {
+            try {
+                const dispList = await fetchAllRows('Izin_Dispensasi');
+                const m = findActiveDispensasi(dispList, record.nis, record.tgl_pengajuan);
+                if (m) extraMsg = ` (Siswa tercatat Dispensasi Aktif: ${m.kategori_dispensasi} — sudah sepengetahuan sekolah)`;
+            } catch (e) {}
         }
         return { success: true, message: 'Data berhasil disimpan & terintegrasi!' + extraMsg };
     } catch (e) { return { success: false, message: formatSupabaseError(e) }; }
@@ -1689,25 +2528,50 @@ async function sbSaveData(sheetName, rawFormData) {
 
 async function sbQuickApproveIzinPulang(izinId, statusBaru) {
     try {
-        await dbUpdateRow('Izin_Pulang', izinId, { status_approval: statusBaru || 'Disetujui' });
-        return { success: true, message: `Status izin pulang berhasil diubah menjadi "${statusBaru || 'Disetujui'}"!` };
+        const nextStatus = statusBaru || 'Disetujui';
+        if (isPreviewMode()) {
+            await dbUpdateRow('Izin_Pulang', izinId, { status_approval: nextStatus });
+        } else {
+            const { error } = await getSupabaseClient()
+                .from('ssc_izin_pulang')
+                .update({ status: nextStatus, petugas: currentUser?.nama || '' })
+                .eq('id', String(izinId));
+            if (error) throw new Error(formatSupabaseError(error));
+        }
+        return { success: true, message: `Status izin pulang berhasil diubah menjadi "${nextStatus}"!` };
     } catch (e) { return { success: false, message: formatSupabaseError(e) }; }
 }
 
 async function sbBulkSaveData(sheetName, dataArray) {
     try {
+        if (sheetName === 'Users' && !isPreviewMode()) {
+            return { success: false, message: 'Impor akun Auth massal dilakukan dari Portal SSO -> Akun & Role -> Buat Akun Massal (Auth).' };
+        }
         const headers = TABLE_DEFINITIONS[sheetName];
         const pkCol = getPkColumn(sheetName);
         if (!Array.isArray(dataArray) || dataArray.length === 0) {
             return { success: false, message: 'File impor kosong atau tidak memiliki baris data.' };
         }
-        const existingRows = await fetchAllRows(sheetName, null, `${pkCol}, created_at`);
-        const existingSet = new Set(existingRows.map(r => String(r[pkCol] || '').trim()));
 
-        const siswaList = sheetName !== 'Siswa' ? await fetchAllRows('Siswa') : [];
-        const bukuList = sheetName === 'Perpus_Sirkulasi' ? await fetchAllRows('Perpus_Buku') : [];
+        // Ambil baris eksisting untuk Safe Merge Siswa / deteksi update vs tambah baru
+        const existingRows = await fetchAllRows(sheetName);
+        const existingByPk = new Map();
+        const existingObatByName = new Map();
+        const existingBukuByKode = new Map();
+        existingRows.forEach(r => {
+            const k = getRowPk(r, sheetName);
+            if (k) existingByPk.set(k, r);
+            if (sheetName === 'Uks_Obat' && r.nama_obat) existingObatByName.set(normStr(r.nama_obat), r);
+            if (sheetName === 'Perpus_Buku' && r.no_induk) existingBukuByKode.set(normStr(r.no_induk), r);
+        });
 
-        const dedupMap = new Map();
+        const siswaList = sheetName !== 'Siswa' && canReadSheet('Siswa') ? await fetchAllRows('Siswa') : [];
+        const bukuList = sheetName === 'Perpus_Sirkulasi' && canReadSheet('Perpus_Buku') ? await fetchAllRows('Perpus_Buku') : [];
+
+        const dedupSiswaMap = new Map();
+        const toInsert = [];
+        const toUpdate = [];
+        const bukuUpsertRows = [];
         let updateCount = 0, newCount = 0, skippedNonIslam = 0, skippedEmptyPk = 0;
 
         dataArray.forEach((rawItem, idx) => {
@@ -1715,23 +2579,30 @@ async function sbBulkSaveData(sheetName, dataArray) {
             Object.keys(rawItem || {}).forEach(k => {
                 const nk = String(k).replace(/^\uFEFF/, '').trim().toLowerCase().replace(/[\s-]+/g, '_');
                 if (nk === 'alamat_sesuai_ktp' && !item.alamat_rumah) { item.alamat_rumah = rawItem[k]; return; }
-                // Abaikan kolom lama Siswa yang sudah dihapus
                 if (sheetName === 'Siswa' && (nk === 'id' || nk === 'tanggal_pendaftaran' || nk === 'tanggal_akhir_berlaku')) return;
                 item[nk] = rawItem[k];
             });
 
-            // Lewati baris yang benar-benar kosong
             const hasAny = headers.some(h => item[h] !== undefined && String(item[h]).trim() !== '');
             if (!hasAny) return;
 
+            let matchedExisting = null;
             let pkVal = '';
             if (sheetName === 'Siswa') {
                 pkVal = stripLeadingQuote(item.nis);
                 if (!pkVal) { skippedEmptyPk++; return; }
                 item.nis = pkVal;
+                matchedExisting = existingByPk.get(pkVal) || null;
             } else {
                 pkVal = stripLeadingQuote(item.id);
-                if (!pkVal) pkVal = generateUniqueId(idx);
+                if (pkVal && existingByPk.has(pkVal)) matchedExisting = existingByPk.get(pkVal);
+                if (!matchedExisting && sheetName === 'Perpus_Buku' && item.no_induk) {
+                    matchedExisting = existingBukuByKode.get(normStr(stripLeadingQuote(item.no_induk))) || null;
+                }
+                if (!matchedExisting && sheetName === 'Uks_Obat' && item.nama_obat) {
+                    matchedExisting = existingObatByName.get(normStr(item.nama_obat)) || null;
+                }
+                if (!pkVal) pkVal = matchedExisting ? getRowPk(matchedExisting, sheetName) : (isPreviewMode() ? generateUniqueId(idx) : '');
                 item.id = pkVal;
             }
 
@@ -1764,18 +2635,91 @@ async function sbBulkSaveData(sheetName, dataArray) {
             headers.forEach(h => {
                 let v = item[h];
                 if (TEXT_SAFE_COLS.has(h) && v !== undefined && v !== null) v = stripLeadingQuote(v);
-                rec[h] = (v === undefined || v === null) ? '' : String(v).trim();
+                const clean = (v === undefined || v === null) ? '' : String(v).trim();
+                // Safe Merge khusus Data Siswa agar sel kosong pada impor Excel SSC tidak menimpa data lama di core_siswa
+                if (sheetName === 'Siswa' && matchedExisting && clean === '' && matchedExisting[h] !== undefined && matchedExisting[h] !== '') {
+                    rec[h] = String(matchedExisting[h]);
+                } else {
+                    rec[h] = clean;
+                }
             });
-            if (existingSet.has(pkVal)) updateCount++;
-            else newCount++;
-            dedupMap.set(pkVal, rec);
+
+            if (sheetName === 'Siswa') {
+                if (matchedExisting) updateCount++; else newCount++;
+                dedupSiswaMap.set(pkVal, rec);
+            } else if (sheetName === 'Perpus_Buku' && !isPreviewMode()) {
+                if (matchedExisting) updateCount++; else newCount++;
+                bukuUpsertRows.push(rec);
+            } else if (matchedExisting && !isPreviewMode()) {
+                updateCount++;
+                toUpdate.push({ pk: getRowPk(matchedExisting, sheetName), rec });
+            } else if (isPreviewMode()) {
+                if (matchedExisting) updateCount++; else newCount++;
+                toInsert.push(rec);
+            } else {
+                newCount++;
+                toInsert.push(rec);
+            }
         });
 
-        const payload = Array.from(dedupMap.values());
-        if (payload.length === 0) {
-            return { success: false, message: 'Tidak ada baris valid untuk diimpor (pastikan header & kunci utama NIS/ID sesuai template).' };
+        if (isPreviewMode()) {
+            const tbl = getWriteDbTable(sheetName);
+            const allDemo = sheetName === 'Siswa' ? Array.from(dedupSiswaMap.values()) : toInsert;
+            if (allDemo.length === 0) return { success: false, message: 'Tidak ada baris valid untuk diimpor (pastikan header & kunci utama NIS/ID sesuai template).' };
+            allDemo.forEach(rec => {
+                const idx = demoDb[tbl].findIndex(r => String(r[pkCol]) === String(rec[pkCol]));
+                if (idx > -1) demoDb[tbl][idx] = Object.assign({}, demoDb[tbl][idx], rec);
+                else demoDb[tbl].push(Object.assign({ created_at: new Date().toISOString() }, rec));
+            });
+        } else {
+            const sb = getSupabaseClient();
+            if (sheetName === 'Siswa') {
+                const list = Array.from(dedupSiswaMap.values());
+                if (list.length === 0) return { success: false, message: 'Tidak ada baris NIS valid untuk diimpor.' };
+                const mapped = list.map(r => mapToDbRow('Siswa', r, { isUpdate: false }));
+                for (let i = 0; i < mapped.length; i += 200) {
+                    const { error } = await sb.from('core_siswa').upsert(mapped.slice(i, i + 200), { onConflict: 'nis' });
+                    if (error) throw new Error(formatSupabaseError(error));
+                }
+                // Sinkronkan nama wali kelas ke core_kelas secara unik
+                const waliMap = new Map();
+                list.forEach(r => { if (r.kelas && r.wali_kelas) waliMap.set(r.kelas.toUpperCase(), { k: r.kelas, w: r.wali_kelas }); });
+                for (const pair of waliMap.values()) {
+                    await syncWaliKelasToCoreKelas(pair.k, pair.w);
+                }
+            } else if (sheetName === 'Perpus_Buku') {
+                if (bukuUpsertRows.length === 0) return { success: false, message: 'Tidak ada baris buku valid untuk diimpor.' };
+                const dedupBuku = new Map();
+                bukuUpsertRows.forEach(r => {
+                    const dbRec = mapToDbRow('Perpus_Buku', r, { isUpdate: false });
+                    delete dbRec.id;
+                    dedupBuku.set(normStr(dbRec.kode_buku), dbRec);
+                });
+                const payload = Array.from(dedupBuku.values());
+                for (let i = 0; i < payload.length; i += 200) {
+                    const { error } = await sb.from('ssc_perpus_buku').upsert(payload.slice(i, i + 200), { onConflict: 'kode_buku' });
+                    if (error) throw new Error(formatSupabaseError(error));
+                }
+            } else {
+                const tbl = getWriteDbTable(sheetName);
+                if (toInsert.length === 0 && toUpdate.length === 0) {
+                    return { success: false, message: 'Tidak ada baris valid untuk diimpor (pastikan header sesuai template).' };
+                }
+                if (toInsert.length > 0) {
+                    const insDb = toInsert.map(r => mapToDbRow(sheetName, r, { isUpdate: false }));
+                    for (let i = 0; i < insDb.length; i += 200) {
+                        const { error } = await sb.from(tbl).insert(insDb.slice(i, i + 200));
+                        if (error) throw new Error(formatSupabaseError(error));
+                    }
+                }
+                for (const u of toUpdate) {
+                    const updDb = mapToDbRow(sheetName, u.rec, { isUpdate: true });
+                    delete updDb.id;
+                    const { error } = await sb.from(tbl).update(updDb).eq(pkCol, u.pk);
+                    if (error) throw new Error(formatSupabaseError(error));
+                }
+            }
         }
-        await dbUpsertRows(sheetName, payload);
 
         let msg = `${updateCount} baris diupdate, ${newCount} baris ditambahkan!`;
         if (skippedEmptyPk > 0) msg += ` (${skippedEmptyPk} baris dilewati karena NIS kosong)`;
@@ -1845,7 +2789,8 @@ async function sbProcessPerpusPinjam(tapSiswa, kodeBuku, tglKembali) {
         const sum = getBookLoanSummary(buku, sirkList);
         if (sum.stok_tersedia <= 0) return { success: false, message: `Stok buku "${buku.judul_buku}" habis!` };
         const record = {
-            id: generateUniqueId(), nis: siswa.nis, nama: siswa.nama, kelas: siswa.kelas,
+            id: isPreviewMode() ? generateUniqueId() : '',
+            nis: siswa.nis, nama: siswa.nama, kelas: siswa.kelas,
             id_buku: buku.no_induk || buku.id, judul_buku: buku.judul_buku,
             tgl_pinjam: getLocalDateStr(), tgl_kembali: tglKembali || getDefaultReturnDate(7), status: 'Dipinjam'
         };
@@ -1857,12 +2802,28 @@ async function sbProcessPerpusPinjam(tapSiswa, kodeBuku, tglKembali) {
 async function sbProcessPerpusKembaliPerpanjang(sirkulasiId, mode, tglKembaliBaru) {
     try {
         if (mode === 'kembali') {
-            await dbUpdateRow('Perpus_Sirkulasi', sirkulasiId, { tgl_kembali: getLocalDateStr(), status: 'Dikembalikan' });
+            if (isPreviewMode()) {
+                await dbUpdateRow('Perpus_Sirkulasi', sirkulasiId, { tgl_kembali: getLocalDateStr(), status: 'Dikembalikan' });
+            } else {
+                const { error } = await getSupabaseClient()
+                    .from('ssc_perpus_sirkulasi')
+                    .update({ tanggal_kembali_aktual: getLocalDateStr(), status: 'Dikembalikan', petugas: currentUser?.nama || '' })
+                    .eq('id', String(sirkulasiId));
+                if (error) throw new Error(formatSupabaseError(error));
+            }
             return { success: true, message: 'Buku ditandai DIKEMBALIKAN dan stok diperbarui!' };
         }
         if (mode === 'perpanjang') {
             const nextDate = tglKembaliBaru || getDefaultReturnDate(7);
-            await dbUpdateRow('Perpus_Sirkulasi', sirkulasiId, { tgl_kembali: nextDate, status: 'Diperpanjang' });
+            if (isPreviewMode()) {
+                await dbUpdateRow('Perpus_Sirkulasi', sirkulasiId, { tgl_kembali: nextDate, status: 'Diperpanjang' });
+            } else {
+                const { error } = await getSupabaseClient()
+                    .from('ssc_perpus_sirkulasi')
+                    .update({ tanggal_kembali_rencana: nextDate, status: 'Diperpanjang', petugas: currentUser?.nama || '' })
+                    .eq('id', String(sirkulasiId));
+                if (error) throw new Error(formatSupabaseError(error));
+            }
             return { success: true, message: `Peminjaman DIPERPANJANG hingga ${nextDate}!` };
         }
         return { success: false, message: 'Mode aksi tidak dikenali.' };
@@ -1876,7 +2837,8 @@ async function sbProcessPerpusKunjungan(tapSiswa, tujuan, keterangan) {
         if (!siswa) throw new Error('Kartu Pelajar (NIS/UID) belum terdaftar!');
         if (!tujuan) throw new Error('Pilih tujuan kunjungan terlebih dahulu!');
         const record = {
-            id: generateUniqueId(), nis: siswa.nis, nama: siswa.nama, kelas: siswa.kelas,
+            id: isPreviewMode() ? generateUniqueId() : '',
+            nis: siswa.nis, nama: siswa.nama, kelas: siswa.kelas,
             tujuan_kunjungan: tujuan, waktu_kunjungan: getLocalDateTimeStr(), keterangan: keterangan || ''
         };
         await dbInsertRow('Perpus_Kunjungan', record);
@@ -1892,18 +2854,25 @@ async function sbGetDashboardAdmin(startDate = '', endDate = '', kelas = '') {
         const kNorm = normStr(kFilter);
         const todayStr = getLocalDateStr();
         const matchK = (r) => !kNorm || normStr(r.kelas) === kNorm;
+        const safeLoad = (name) => canReadSheet(name) ? fetchAllRows(name).catch(() => []) : Promise.resolve([]);
 
         const [siswaAll, bukuData, sirkRaw, kunjRaw, uksPelRaw, uksKesRaw, uksObat, shAbsRaw, shIzinRaw, shJadwal, izinPulRaw, dispRaw] = await Promise.all([
-            fetchAllRows('Siswa'), fetchAllRows('Perpus_Buku'), fetchAllRows('Perpus_Sirkulasi'),
-            fetchAllRows('Perpus_Kunjungan'), fetchAllRows('Uks_Pelayanan'), fetchAllRows('Uks_Kesehatan'),
-            fetchAllRows('Uks_Obat'), fetchAllRows('Sholat_Absen'), fetchAllRows('Sholat_Izin'),
-            fetchAllRows('Sholat_Jadwal'), fetchAllRows('Izin_Pulang'), fetchAllRows('Izin_Dispensasi')
+            safeLoad('Siswa'), safeLoad('Perpus_Buku'), safeLoad('Perpus_Sirkulasi'),
+            safeLoad('Perpus_Kunjungan'), safeLoad('Uks_Pelayanan'), safeLoad('Uks_Kesehatan'),
+            safeLoad('Uks_Obat'), safeLoad('Sholat_Absen'), safeLoad('Sholat_Izin'),
+            safeLoad('Sholat_Jadwal'), safeLoad('Izin_Pulang'), safeLoad('Izin_Dispensasi')
         ]);
 
-        const availableClasses = extractSortedKelas(siswaAll);
-        const siswaData = siswaAll.filter(matchK);
-        const siswaL = siswaData.filter(s => normStr(s.jenis_kelamin).includes('laki')).length;
-        const siswaP = siswaData.filter(s => normStr(s.jenis_kelamin).includes('perempuan')).length;
+        let scopedSiswaAll = siswaAll;
+        if (isPreviewMode() && isWaliOnly() && Array.isArray(currentUser?.kelasScopes) && currentUser.kelasScopes.length > 0) {
+            const sc = new Set(currentUser.kelasScopes.map(normStr));
+            scopedSiswaAll = siswaAll.filter(r => sc.has(normStr(r.kelas)));
+        }
+
+        const availableClasses = extractSortedKelas(scopedSiswaAll);
+        const siswaData = scopedSiswaAll.filter(matchK);
+        const siswaL = siswaData.filter(s => isLakiLaki(s.jenis_kelamin)).length;
+        const siswaP = siswaData.filter(s => isPerempuan(s.jenis_kelamin)).length;
         const siswaIslam = siswaData.filter(s => isAgamaIslam(s.agama)).length;
         const siswaNonIslam = siswaData.filter(s => s.agama && !isAgamaIslam(s.agama)).length;
         const siswaAgamaKosong = siswaData.filter(s => !String(s.agama || '').trim()).length;
@@ -1940,13 +2909,14 @@ async function sbGetDashboardAdmin(startDate = '', endDate = '', kelas = '') {
 async function sbGetDashboardSiswa(nis) {
     try {
         const t = String(nis || '').trim();
+        const isIsl = isAgamaIslam(currentUser?.agama);
         const [perpus, perpusKunjungan, uks, sholat, sholatIzin, izinPulang] = await Promise.all([
-            fetchAllRows('Perpus_Sirkulasi', { nis: t }),
-            fetchAllRows('Perpus_Kunjungan', { nis: t }),
-            fetchAllRows('Uks_Pelayanan', { nis: t }),
-            fetchAllRows('Sholat_Absen', { nis: t }),
-            fetchAllRows('Sholat_Izin', { nis: t }),
-            fetchAllRows('Izin_Pulang', { nis: t })
+            fetchAllRows('Perpus_Sirkulasi', { nis: t }).catch(() => []),
+            fetchAllRows('Perpus_Kunjungan', { nis: t }).catch(() => []),
+            fetchAllRows('Uks_Pelayanan', { nis: t }).catch(() => []),
+            isIsl ? fetchAllRows('Sholat_Absen', { nis: t }).catch(() => []) : Promise.resolve([]),
+            isIsl ? fetchAllRows('Sholat_Izin', { nis: t }).catch(() => []) : Promise.resolve([]),
+            fetchAllRows('Izin_Pulang', { nis: t }).catch(() => [])
         ]);
         return { success: true, data: { perpus, perpusKunjungan, uks, sholat, sholatIzin, izinPulang } };
     } catch (e) { return { success: false, message: formatSupabaseError(e) }; }
@@ -2005,7 +2975,8 @@ async function sbProcessTapKartu(tapId, type) {
             }
 
             await dbInsertRow('Sholat_Absen', {
-                id: generateUniqueId(), nis: siswa.nis, nama: siswa.nama, kelas: siswa.kelas,
+                id: isPreviewMode() ? generateUniqueId() : '',
+                nis: siswa.nis, nama: siswa.nama, kelas: siswa.kelas,
                 id_sesi: sesiAktif, waktu_tap: waktuTap, status: statusAbsen
             });
             return {
@@ -2190,7 +3161,6 @@ function syncSidebarUi() {
     const btn = document.getElementById('btnToggleSidebar');
     const backdrop = document.getElementById('sidebarBackdrop');
     if (!sb || !wrap) return;
-    // Pastikan backdrop drawer mobile TIDAK PERNAH menutupi layar Login
     const isAppVisible = Boolean(currentUser) && wrap.style.display !== 'none';
     const isCollapsed = sb.classList.contains('collapsed');
     const isMobile = window.innerWidth <= 768;
@@ -2270,34 +3240,235 @@ function destroySholatTrendChart() {
     if (sholatTrendChartInstance) { try { sholatTrendChartInstance.destroy(); } catch (e) {} sholatTrendChartInstance = null; }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+// ==============================================================
+// INTEGRASI SSO: PEMBACAAN KONTEKS MULTI-ROLE DARI SUPABASE PUSAT
+// ==============================================================
+async function buildUserFromSsoContext(session) {
+    const sb = getSupabaseClient();
+    const { data: ctx, error } = await sb.rpc('core_get_my_session_context');
+    if (error || !ctx) {
+        return { ok: false, message: 'Gagal membaca profil SSO: ' + (error?.message || 'Konteks kosong') };
+    }
+    if (ctx.akun && ctx.akun.is_active === false) {
+        return { ok: false, message: 'Akun Anda sedang dinonaktifkan. Hubungi Super Admin SMAN 9 Surabaya.' };
+    }
+
+    // Saring role khusus aplikasi 'smart-school-card' atau 'all' (mengabaikan role ekskul dari app lain)
+    const matched = (ctx.roles || []).filter(
+        r => r.is_active !== false && (r.app_code === 'all' || r.app_code === 'smart-school-card')
+    );
+
+    const roleCodes = [];
+    let isSuper = false;
+    const kelasSet = new Set();
+
+    matched.forEach(r => {
+        const rn = normStr(r.role).replace(/[\s-]+/g, '_');
+        if (r.app_code === 'all' && rn === 'admin') {
+            isSuper = true;
+            roleCodes.push('super_admin', 'admin');
+        } else if (rn === 'wali_kelas' || rn === 'walikelas') {
+            roleCodes.push('walikelas');
+            if (r.scope_value) kelasSet.add(String(r.scope_value).trim());
+        } else if (rn === 'super_admin') {
+            isSuper = true;
+            roleCodes.push('super_admin', 'admin');
+        } else {
+            roleCodes.push(rn);
+        }
+    });
+
+    // Jika terdaftar sebagai siswa di core_akun / core_siswa tetapi belum punya baris role SSC eksplisit, tetap cek role SSC
+    const uniqueRoles = Array.from(new Set(roleCodes));
+    if (uniqueRoles.length === 0) {
+        return {
+            ok: false,
+            denied: true,
+            message: 'Akun Anda belum memiliki hak akses untuk aplikasi Smart School Card. Hubungi Super Admin di Portal SSO.'
+        };
+    }
+
+    const userObj = {
+        id: ctx.akun?.id || session.user.id,
+        email: ctx.akun?.email || session.user.email || '',
+        username: ctx.akun?.nis || ctx.siswa?.nis || ctx.akun?.username || ctx.akun?.email || session.user.email || '',
+        nama: ctx.akun?.nama || ctx.siswa?.nama || session.user.email || 'Pengguna',
+        role: formatRolesBadgeText(uniqueRoles),
+        roleCodes: uniqueRoles,
+        isSuperAdmin: isSuper,
+        kelasScopes: Array.from(kelasSet),
+        kelas: ctx.siswa?.kelas || '',
+        jk: '',
+        agama: ''
+    };
+
+    // Bila siswa (atau dual-role siswa), lengkapi kelas, jenis kelamin & agama dari v_siswa_ssc
+    if (uniqueRoles.includes('siswa') || (ctx.siswa && ctx.siswa.nis)) {
+        const nis = ctx.akun?.nis || ctx.siswa?.nis || '';
+        if (nis) {
+            userObj.username = nis;
+            try {
+                const { data: sv } = await sb.from('v_siswa_ssc').select('nis, nama, kelas, jenis_kelamin, agama').eq('nis', nis).maybeSingle();
+                if (sv) {
+                    const jkNorm = normStr(sv.jenis_kelamin);
+                    userObj.nama = sv.nama || userObj.nama;
+                    userObj.kelas = sv.kelas || userObj.kelas;
+                    userObj.jk = (jkNorm === 'l' || jkNorm.includes('laki')) ? 'Laki-laki' : ((jkNorm === 'p' || jkNorm.includes('perempuan')) ? 'Perempuan' : '');
+                    userObj.agama = sv.agama || '';
+                }
+            } catch (e) {}
+        }
+    }
+
+    return { ok: true, user: userObj };
+}
+
+function showLoginFallbackView(diagHtml = '') {
+    currentUser = null;
+    detachSholatTvListener();
+    destroySholatTrendChart();
+    toggleDataFullscreenMode(false);
+    document.getElementById('sidebarBackdrop')?.classList.remove('show');
+    document.getElementById('sidebarMenu')?.classList.add('collapsed');
+    document.getElementById('loginView').style.display = 'flex';
+    document.getElementById('appView').style.display = 'none';
+    showSsoDiag(diagHtml);
+}
+
+function showAuthenticatedAppView(user) {
+    currentUser = user;
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('appView').style.display = 'flex';
+    document.getElementById('userProfileNameSide').innerText = currentUser.nama;
+    document.getElementById('userProfileRoleSide').innerText = currentUser.role;
+    document.getElementById('avatarInitial').innerText = String(currentUser.nama || 'A').charAt(0).toUpperCase();
+    if (window.innerWidth <= 768) document.getElementById('sidebarMenu').classList.add('collapsed');
+    else document.getElementById('sidebarMenu').classList.remove('collapsed');
+
+    // Sembunyikan tombol Portal pada kiosk display_masjid agar tidak mudah terpencet di TV? Tetap tersedia di topbar sesuai menu asli & SSO.
+    renderMenu();
+    if (isDisplayOnly()) {
+        sholatDisplayState.tvMode = true;
+        document.getElementById('sidebarMenu').classList.add('collapsed');
+        loadView('sholat_dash');
+    } else {
+        loadView('dashboard');
+    }
+    syncSidebarUi();
+
+    if (isLiveSupabase()) {
+        panggilBackend('getAppSettings', {}).then(res => {
+            if (res.success && res.data.logo) applyLogo(res.data.logo);
+        }).catch(() => {});
+    }
+    if (isSiswaOnly()) refreshSiswaProfileSession();
+}
+
+async function bootActiveSsoSession(session) {
+    currentSession = session;
+    const built = await buildUserFromSsoContext(session);
+    if (!built.ok) {
+        endLoading();
+        if (built.denied) {
+            await Swal.fire({
+                icon: 'warning',
+                title: 'Akses Ditolak',
+                text: built.message,
+                confirmButtonText: 'Kembali ke Portal SSO',
+                confirmButtonColor: '#0d74e7',
+                allowOutsideClick: false
+            });
+            if (!redirectToPortal('denied=smart-school-card')) {
+                showLoginFallbackView(`<b>Akses Ditolak:</b> ${escapeHtml(built.message)}`);
+            }
+            return false;
+        }
+        showLoginFallbackView(`<b>Gagal membaca sesi SSO:</b><br>${escapeHtml(built.message)}`);
+        return false;
+    }
+    showSsoDiag('');
+    endLoading();
+    showAuthenticatedAppView(built.user);
+    return true;
+}
+
+async function initializeApp() {
+    if (isBooting) return;
+    isBooting = true;
     applyLogo(DEFAULT_LOGO_DATA_URI);
+    updatePortalLinks();
+
     const previewBanner = document.getElementById('previewModeBanner');
     const previewTopBadge = document.getElementById('previewModeTopBadge');
+    const ssoBadge = document.getElementById('ssoBadgeLogin');
+    const backPortalLogin = document.getElementById('btnBackToPortalLogin');
+
     if (isPreviewMode()) {
         if (previewBanner) previewBanner.style.display = 'block';
         if (previewTopBadge) previewTopBadge.style.display = 'inline-flex';
-    } else {
-        if (previewBanner) previewBanner.style.display = 'none';
-        if (previewTopBadge) previewTopBadge.style.display = 'none';
-        panggilBackend('getAppSettings', {}).then(res => {
-            if (res.success && res.data.logo) applyLogo(res.data.logo);
-            else if (!res.success && /invalid path/i.test(res.message || '')) {
-                const err = document.getElementById('apiErrorBadge');
-                err.style.display = 'block';
-                err.innerText = 'Format SUPABASE_URL salah: hapus /rest/v1 di belakang .supabase.co!';
-            } else if (!res.success && /does not exist|schema cache/i.test(res.message || '')) {
-                const err = document.getElementById('apiErrorBadge');
-                err.style.display = 'block';
-                err.innerText = 'Tabel Supabase belum dibuat. Jalankan supabase_schema.sql di SQL Editor!';
-            }
-        }).catch(() => {});
+        if (ssoBadge) ssoBadge.style.display = 'none';
+        if (backPortalLogin) backPortalLogin.style.display = 'none';
+        checkLoginState();
+        isBooting = false;
+        return;
     }
-    checkLoginState();
-});
+
+    if (previewBanner) previewBanner.style.display = 'none';
+    if (previewTopBadge) previewTopBadge.style.display = 'none';
+    if (ssoBadge) ssoBadge.style.display = 'block';
+    if (backPortalLogin) backPortalLogin.style.display = 'inline-block';
+
+    const sb = getSupabaseClientSafe();
+    if (!sb) {
+        showLoginFallbackView('Library Supabase JS belum termuat. Periksa koneksi internet Anda.');
+        isBooting = false;
+        return;
+    }
+
+    sb.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'SIGNED_OUT') {
+            if (isRedirectingToPortal) return;
+            currentSession = null;
+            currentUser = null;
+            if (SUPABASE_CONFIG.AUTO_REDIRECT_TO_PORTAL && !hasLocalLoginOverride()) {
+                if (redirectToPortal()) return;
+            }
+            showLoginFallbackView();
+        } else if (event === 'TOKEN_REFRESHED' && session) {
+            currentSession = session;
+        } else if (event === 'SIGNED_IN' && session && !currentUser && !isBooting && !isHandlingManualLogin) {
+            startLoading('Memeriksa sesi SSO...');
+            await bootActiveSsoSession(session);
+        }
+    });
+
+    startLoading('Memeriksa sesi SSO SMAN 9...');
+    try {
+        const { data: { session }, error } = await sb.auth.getSession();
+        if (!error && session && session.user) {
+            await bootActiveSsoSession(session);
+        } else {
+            endLoading();
+            if (SUPABASE_CONFIG.AUTO_REDIRECT_TO_PORTAL && !hasLocalLoginOverride()) {
+                if (redirectToPortal()) return;
+            }
+            showLoginFallbackView(
+                `<b><i class="fa-solid fa-circle-info me-1"></i>Belum Ada Sesi SSO Aktif</b><br>` +
+                `Saat dibuka di GitHub Pages, halaman ini otomatis mengarah ke <b>tampilan Portal SSO sebelum login</b> (<code>${escapeHtml(getPortalUrl())}</code>).`
+            );
+        }
+    } catch (e) {
+        endLoading();
+        showLoginFallbackView(`<b>Error memeriksa sesi SSO:</b> ${escapeHtml(e?.message || String(e))}`);
+    } finally {
+        isBooting = false;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', initializeApp);
 
 async function refreshSiswaProfileSession() {
-    if (!currentUser || currentUser.role !== 'Siswa') return;
+    if (!currentUser || !isSiswaOnly()) return;
     try {
         const rows = await fetchAllRows('Siswa', { nis: String(currentUser.username).trim() });
         if (rows.length > 0) {
@@ -2308,7 +3479,7 @@ async function refreshSiswaProfileSession() {
                 currentUser.kelas = s.kelas || '';
                 currentUser.jk = s.jenis_kelamin || '';
                 currentUser.nama = s.nama || currentUser.nama;
-                safeStorageSet('smartSchoolUser', JSON.stringify(currentUser));
+                if (isPreviewMode()) safeStorageSet('smartSchoolUser', JSON.stringify(currentUser));
                 document.getElementById('userProfileNameSide').innerText = currentUser.nama;
                 renderMenu();
                 if (currentView === 'dashboard') renderSiswaDashboard();
@@ -2321,103 +3492,98 @@ function checkLoginState() {
     try {
         const stored = safeStorageGet('smartSchoolUser');
         if (stored) {
-            currentUser = JSON.parse(stored);
-            document.getElementById('loginView').style.display = 'none';
-            document.getElementById('appView').style.display = 'flex';
-            document.getElementById('userProfileNameSide').innerText = currentUser.nama;
-            document.getElementById('userProfileRoleSide').innerText = currentUser.role;
-            document.getElementById('avatarInitial').innerText = String(currentUser.nama || 'A').charAt(0).toUpperCase();
-            if (window.innerWidth <= 768) document.getElementById('sidebarMenu').classList.add('collapsed');
-            else document.getElementById('sidebarMenu').classList.remove('collapsed');
-            renderMenu();
-            if (currentUser.role === 'Display Masjid') {
-                sholatDisplayState.tvMode = true;
-                document.getElementById('sidebarMenu').classList.add('collapsed');
-                loadView('sholat_dash');
-            } else {
-                loadView('dashboard');
-            }
-            syncSidebarUi();
-            if (currentUser.role === 'Siswa') refreshSiswaProfileSession();
+            showAuthenticatedAppView(JSON.parse(stored));
         } else {
-            currentUser = null;
-            detachSholatTvListener();
-            destroySholatTrendChart();
-            toggleDataFullscreenMode(false);
-            document.getElementById('sidebarBackdrop')?.classList.remove('show');
-            document.getElementById('sidebarMenu')?.classList.add('collapsed');
-            document.getElementById('loginView').style.display = 'flex';
-            document.getElementById('appView').style.display = 'none';
+            showLoginFallbackView();
         }
     } catch (e) {
-        currentUser = null;
         safeStorageRemove('smartSchoolUser');
-        document.getElementById('sidebarBackdrop')?.classList.remove('show');
-        document.getElementById('sidebarMenu')?.classList.add('collapsed');
-        document.getElementById('loginView').style.display = 'flex';
-        document.getElementById('appView').style.display = 'none';
+        showLoginFallbackView();
     }
 }
 
 function handleLogin(e) {
     e.preventDefault();
     startLoading('Verifikasi akun...');
+    isHandlingManualLogin = true;
     panggilBackend('loginUser', { username: document.getElementById('logUser').value, password: document.getElementById('logPass').value }).then(res => {
+        isHandlingManualLogin = false;
         endLoading();
         if (res.success) {
-            safeStorageSet('smartSchoolUser', JSON.stringify(res.user));
             document.getElementById('loginForm').reset();
-            checkLoginState();
+            if (isPreviewMode()) {
+                safeStorageSet('smartSchoolUser', JSON.stringify(res.user));
+                checkLoginState();
+            } else {
+                showAuthenticatedAppView(res.user);
+            }
         } else notifyError('Gagal Login', res.message);
-    }).catch(err => { endLoading(); notifyError('Error System', String(err)); });
+    }).catch(err => {
+        isHandlingManualLogin = false;
+        endLoading();
+        notifyError('Error System', String(err));
+    });
 }
 
 function handleLogout() {
-    Swal.fire({ title: 'Yakin ingin keluar?', icon: 'question', showCancelButton: true, confirmButtonText: 'Ya, Keluar', cancelButtonText: 'Batal' }).then(r => {
-        if (r.isConfirmed) {
-            stopCameraScanner(); detachSholatTvListener(); destroySholatTrendChart();
-            toggleDataFullscreenMode(false);
-            safeStorageRemove('smartSchoolUser');
-            currentUser = null;
-            document.getElementById('sidebarBackdrop')?.classList.remove('show');
-            document.getElementById('sidebarMenu')?.classList.add('collapsed');
-            checkLoginState();
+    Swal.fire({
+        title: 'Yakin ingin keluar?',
+        text: isLiveSupabase() ? 'Sesi SSO akan ditutup dan Anda kembali ke halaman Portal SSO.' : 'Keluar dari Mode Preview SSC.',
+        icon: 'question', showCancelButton: true, confirmButtonText: 'Ya, Keluar', cancelButtonText: 'Batal'
+    }).then(async r => {
+        if (!r.isConfirmed) return;
+        stopCameraScanner(); detachSholatTvListener(); destroySholatTrendChart();
+        toggleDataFullscreenMode(false);
+        isRedirectingToPortal = true;
+        safeStorageRemove('smartSchoolUser');
+        currentUser = null;
+        currentSession = null;
+
+        if (isLiveSupabase()) {
+            try { await getSupabaseClient().auth.signOut(); } catch (e) {}
+            safeStorageRemove(SMAN9_SSO_STORAGE_KEY);
+            if (SUPABASE_CONFIG.AUTO_REDIRECT_TO_PORTAL && !hasLocalLoginOverride()) {
+                if (redirectToPortal()) return;
+            }
         }
+        isRedirectingToPortal = false;
+        showLoginFallbackView(isLiveSupabase()
+            ? `<b><i class="fa-solid fa-circle-info me-1"></i>Telah Logout dari Smart School Card</b><br>Pada deployment GitHub Pages, Anda otomatis diarahkan ke tampilan Portal SSO sebelum login (<code>${escapeHtml(getPortalUrl())}</code>).`
+            : '');
     });
 }
 
 // ==============================================================
-// 6. MENU ACCESS CONTROL & NAVIGASI
+// 6. MENU ACCESS CONTROL & NAVIGASI (SUSUNAN MENU ASLI 100% UTUH)
 // ==============================================================
 const menus = [
-    { id: 'dashboard', label: 'Dashboard', icon: 'fa-table-cells-large', roles: ['Super Admin', 'Admin Perpus', 'Admin UKS', 'Admin Sholat', 'Admin Izin', 'Siswa'] },
-    { id: 'siswa', label: 'Data Siswa', icon: 'fa-users', roles: ['Super Admin', 'Admin Perpus', 'Admin UKS', 'Admin Sholat', 'Admin Izin'] },
-    { id: 'perpus', label: 'Perpustakaan', icon: 'fa-book-open', roles: ['Super Admin', 'Admin Perpus', 'Siswa'], submenus: [
-        { id: 'perpus_katalog', label: 'Katalog Buku', roles: ['Super Admin', 'Admin Perpus', 'Siswa'] },
-        { id: 'perpus_scan', label: 'Scan Barcode', roles: ['Super Admin', 'Admin Perpus'] },
-        { id: 'perpus_kunjungan', label: 'Tujuan Kunjungan', roles: ['Super Admin', 'Admin Perpus', 'Siswa'] },
-        { id: 'perpus_sirkulasi', label: 'Log Peminjaman', roles: ['Super Admin', 'Admin Perpus', 'Siswa'] }
+    { id: 'dashboard', label: 'Dashboard', icon: 'fa-table-cells-large', allow: () => !isDisplayOnly() },
+    { id: 'siswa', label: 'Data Siswa', icon: 'fa-users', allow: () => isAnyStaffRole() || isWaliOnly() },
+    { id: 'perpus', label: 'Perpustakaan', icon: 'fa-book-open', allow: () => canWriteSheet('Perpus_Buku') || isWaliOnly() || (!isDisplayOnly() && hasRoleCode('siswa')), submenus: [
+        { id: 'perpus_katalog', label: 'Katalog Buku', allow: () => canWriteSheet('Perpus_Buku') || isWaliOnly() || (!isDisplayOnly() && hasRoleCode('siswa')) },
+        { id: 'perpus_scan', label: 'Scan Barcode', allow: () => canWriteSheet('Perpus_Buku') },
+        { id: 'perpus_kunjungan', label: 'Tujuan Kunjungan', allow: () => canWriteSheet('Perpus_Kunjungan') || isWaliOnly() || (!isDisplayOnly() && hasRoleCode('siswa')) },
+        { id: 'perpus_sirkulasi', label: 'Log Peminjaman', allow: () => canWriteSheet('Perpus_Sirkulasi') || isWaliOnly() || (!isDisplayOnly() && hasRoleCode('siswa')) }
     ]},
-    { id: 'uks', label: 'Klinik UKS', icon: 'fa-briefcase-medical', roles: ['Super Admin', 'Admin UKS', 'Siswa'], submenus: [
-        { id: 'uks_pelayanan', label: 'Pelayanan', roles: ['Super Admin', 'Admin UKS'] },
-        { id: 'uks_kesehatan', label: 'Rekam Medis', roles: ['Super Admin', 'Admin UKS', 'Siswa'] },
-        { id: 'uks_inventaris', label: 'Inventaris Obat', roles: ['Super Admin', 'Admin UKS'] }
+    { id: 'uks', label: 'Klinik UKS', icon: 'fa-briefcase-medical', allow: () => canWriteSheet('Uks_Pelayanan') || isWaliOnly() || (!isDisplayOnly() && hasRoleCode('siswa')), submenus: [
+        { id: 'uks_pelayanan', label: 'Pelayanan', allow: () => canWriteSheet('Uks_Pelayanan') || isWaliOnly() },
+        { id: 'uks_kesehatan', label: 'Rekam Medis', allow: () => canWriteSheet('Uks_Kesehatan') || isWaliOnly() || (!isDisplayOnly() && hasRoleCode('siswa')) },
+        { id: 'uks_inventaris', label: 'Inventaris Obat', allow: () => canWriteSheet('Uks_Obat') }
     ]},
-    { id: 'sholat', label: 'Absensi Sholat', icon: 'fa-mosque', roles: ['Super Admin', 'Admin Sholat', 'Display Masjid', 'Siswa'], islamOnlyForSiswa: true, submenus: [
-        { id: 'sholat_dash', label: 'Scanner Absen', roles: ['Super Admin', 'Admin Sholat', 'Display Masjid'] },
-        { id: 'sholat_jadwal', label: 'Sesi Sholat', roles: ['Super Admin', 'Admin Sholat'] },
-        { id: 'sholat_izin', label: 'Izin Berhalangan', roles: ['Super Admin', 'Admin Sholat', 'Siswa'] },
-        { id: 'sholat_rekap', label: 'Rekap Laporan', roles: ['Super Admin', 'Admin Sholat', 'Siswa'] }
-        // Submenu Statistik Sholat disembunyikan & dipindahkan ke tab Statistik pada Rekap Laporan
+    { id: 'sholat', label: 'Absensi Sholat', icon: 'fa-mosque', allow: () => canWriteSheet('Sholat_Absen') || hasRoleCode('display_masjid') || isWaliOnly() || (hasRoleCode('siswa') && isAgamaIslam(currentUser?.agama)), submenus: [
+        { id: 'sholat_dash', label: 'Scanner Absen', allow: () => canWriteSheet('Sholat_Absen') || hasRoleCode('display_masjid') },
+        { id: 'sholat_jadwal', label: 'Sesi Sholat', allow: () => canWriteSheet('Sholat_Jadwal') },
+        { id: 'sholat_izin', label: 'Izin Berhalangan', allow: () => canWriteSheet('Sholat_Izin') || isWaliOnly() || (hasRoleCode('siswa') && isAgamaIslam(currentUser?.agama)) },
+        { id: 'sholat_rekap', label: 'Rekap Laporan', allow: () => canWriteSheet('Sholat_Absen') || isWaliOnly() || (hasRoleCode('siswa') && isAgamaIslam(currentUser?.agama)) }
     ]},
-    { id: 'izin', label: 'Izin Pulang', icon: 'fa-person-walking-arrow-right', roles: ['Super Admin', 'Admin Izin', 'Siswa'], submenus: [
-        { id: 'izin_pengajuan', label: 'Pengajuan', roles: ['Super Admin', 'Admin Izin', 'Siswa'] },
-        { id: 'izin_dispensasi', label: 'Kelola Dispensasi', roles: ['Super Admin', 'Admin Izin'] },
-        { id: 'izin_rekap', label: 'Riwayat', roles: ['Super Admin', 'Admin Izin', 'Siswa'] }
+    { id: 'izin', label: 'Izin Pulang', icon: 'fa-person-walking-arrow-right', allow: () => canWriteSheet('Izin_Pulang') || isWaliOnly() || (!isDisplayOnly() && hasRoleCode('siswa')), submenus: [
+        { id: 'izin_pengajuan', label: 'Pengajuan', allow: () => canWriteSheet('Izin_Pulang') || isWaliOnly() || (!isDisplayOnly() && hasRoleCode('siswa')) },
+        { id: 'izin_dispensasi', label: 'Kelola Dispensasi', allow: () => canWriteSheet('Izin_Dispensasi') },
+        { id: 'izin_rekap', label: 'Riwayat', allow: () => canWriteSheet('Izin_Pulang') || isWaliOnly() || (!isDisplayOnly() && hasRoleCode('siswa')) }
     ]},
-    { id: 'setting', label: 'Settings', icon: 'fa-gear', roles: ['Super Admin'], submenus: [
-        { id: 'setting_akun', label: 'Kelola Akun', roles: ['Super Admin'] },
-        { id: 'setting_logo', label: 'Pengaturan Logo', roles: ['Super Admin'] }
+    { id: 'setting', label: 'Settings', icon: 'fa-gear', allow: () => isSuperAdmin() || canWriteSheet('App_Settings'), submenus: [
+        { id: 'setting_akun', label: 'Kelola Akun', allow: () => isSuperAdmin() },
+        { id: 'setting_logo', label: 'Pengaturan Logo', allow: () => canWriteSheet('App_Settings') }
     ]}
 ];
 
@@ -2425,31 +3591,32 @@ function renderMenu() {
     const container = document.getElementById('menuContainer');
     container.innerHTML = '';
     menus.forEach((m, index) => {
-        if (m.islamOnlyForSiswa && currentUser.role === 'Siswa' && !isAgamaIslam(currentUser.agama)) return;
-        if (m.roles.includes(currentUser.role) || currentUser.role === 'Super Admin') {
-            if (m.submenus) {
-                const subs = m.submenus.filter(sub => sub.roles.includes(currentUser.role) || currentUser.role === 'Super Admin');
-                if (subs.length > 0) {
-                    const subHtml = `<div class="collapse submenu" id="collapse-${index}">` +
-                        subs.map(s => `<a class="nav-link" onclick="loadView('${s.id}', 'collapse-${index}')" id="menu-${s.id}"><i class="fa-solid fa-angle-right me-2 text-muted" style="font-size:0.75em;"></i>${s.label}</a>`).join('') +
-                        `</div>`;
-                    container.innerHTML += `<a class="nav-link justify-content-between" data-bs-toggle="collapse" href="#collapse-${index}" role="button" aria-expanded="false"><div><i class="fa-solid ${m.icon} sidebar-icon"></i><span>${m.label}</span></div><i class="fa-solid fa-chevron-down text-muted" style="font-size:0.65em;"></i></a>${subHtml}`;
-                }
-            } else {
-                container.innerHTML += `<a class="nav-link" onclick="loadView('${m.id}')" id="menu-${m.id}"><i class="fa-solid ${m.icon} sidebar-icon"></i><span>${m.label}</span></a>`;
+        if (!m.allow()) return;
+        if (m.submenus) {
+            const subs = m.submenus.filter(sub => sub.allow());
+            if (subs.length > 0) {
+                const subHtml = `<div class="collapse submenu" id="collapse-${index}">` +
+                    subs.map(s => `<a class="nav-link" onclick="loadView('${s.id}', 'collapse-${index}')" id="menu-${s.id}"><i class="fa-solid fa-angle-right me-2 text-muted" style="font-size:0.75em;"></i>${s.label}</a>`).join('') +
+                    `</div>`;
+                container.innerHTML += `<a class="nav-link justify-content-between" data-bs-toggle="collapse" href="#collapse-${index}" role="button" aria-expanded="false"><div><i class="fa-solid ${m.icon} sidebar-icon"></i><span>${m.label}</span></div><i class="fa-solid fa-chevron-down text-muted" style="font-size:0.65em;"></i></a>${subHtml}`;
             }
+        } else {
+            container.innerHTML += `<a class="nav-link" onclick="loadView('${m.id}')" id="menu-${m.id}"><i class="fa-solid ${m.icon} sidebar-icon"></i><span>${m.label}</span></a>`;
         }
     });
 }
 
 function populateKelasSelect(el, classes, selectedVal = '', allLabel = 'Semua Kelas') {
     if (!el) return;
-    const opts = `<option value="">${escapeHtml(allLabel)}</option>` +
+    el.innerHTML = `<option value="">${escapeHtml(allLabel)}</option>` +
         (classes || []).map(k => `<option value="${escapeHtml(k)}" ${normStr(selectedVal) === normStr(k) ? 'selected' : ''}>${escapeHtml(k)}</option>`).join('');
-    el.innerHTML = opts;
 }
 
 function loadView(viewId, collapseId = null) {
+    // Penjaga ketat kiosk Display Masjid: hanya boleh membuka Scanner Absen
+    if (isDisplayOnly() && viewId !== 'sholat_dash') {
+        viewId = 'sholat_dash';
+    }
     currentView = viewId;
     if (viewId !== 'perpus_scan') stopCameraScanner();
     if (viewId !== 'sholat_dash') detachSholatTvListener();
@@ -2465,7 +3632,7 @@ function loadView(viewId, collapseId = null) {
             if (cel && !cel.classList.contains('show')) new bootstrap.Collapse(cel, { toggle: false }).show();
         }
     }
-    if (window.innerWidth <= 768 && currentUser.role !== 'Display Masjid') toggleSidebar(false);
+    if (window.innerWidth <= 768 && !isDisplayOnly()) toggleSidebar(false);
 
     const content = document.getElementById('mainContent');
     const title = document.getElementById('pageTitle');
@@ -2479,12 +3646,14 @@ function loadView(viewId, collapseId = null) {
         if (subtitle) subtitle.innerText = 'Smart School Card System';
         renderDashboardView();
     } else if (viewId === 'siswa') {
+        if (!isAnyStaffRole() && !isWaliOnly()) return loadView('dashboard');
         title.innerText = 'Data Master Siswa';
         renderGenericTable('Siswa', TABLE_DEFINITIONS.Siswa, 'Database Siswa Terpadu');
     } else if (viewId === 'perpus_katalog') {
         title.innerText = 'Katalog & Barcode Buku';
         renderGenericTable('Perpus_Buku', ['judul_buku', 'no_induk', 'nama_pengarang', 'nama_penerbit', 'kota_terbit', 'tahun_terbit', 'jumlah_buku', 'no_klasifikasi'], 'Inventaris, Stok & Cetak Barcode');
     } else if (viewId === 'perpus_scan') {
+        if (!canWriteSheet('Perpus_Buku')) return loadView('dashboard');
         title.innerText = 'Scan Barcode Perpustakaan';
         if (subtitle) subtitle.innerText = 'Kamera / Scanner USB 4 Mode Terpadu';
         renderPerpusUnifiedScanner();
@@ -2496,32 +3665,36 @@ function loadView(viewId, collapseId = null) {
         renderGenericTable('Perpus_Sirkulasi', ['nis', 'nama', 'kelas', 'id_buku', 'judul_buku', 'tgl_pinjam', 'tgl_kembali', 'status'], 'Sirkulasi Perpustakaan');
         panggilBackend('getAllData', { sheetName: 'Perpus_Buku' }).then(r => { if (r.success) cachedPerpusBooks = r.data || []; }).catch(() => {});
     } else if (viewId === 'uks_pelayanan') {
+        if (!canWriteSheet('Uks_Pelayanan') && !isWaliOnly()) return loadView('dashboard');
         title.innerText = 'Pelayanan UKS';
         renderGenericTable('Uks_Pelayanan', ['nis', 'nama', 'kelas', 'keluhan', 'penanganan', 'tgl'], 'Log Kunjungan Pasien');
     } else if (viewId === 'uks_kesehatan') {
         title.innerText = 'Rekam Medis UKS';
         renderGenericTable('Uks_Kesehatan', ['nis', 'nama', 'kelas', 'tinggi_badan', 'berat_badan', 'riwayat_penyakit', 'golongan_darah'], 'Data Kesehatan Siswa');
     } else if (viewId === 'uks_inventaris') {
+        if (!canWriteSheet('Uks_Obat')) return loadView('dashboard');
         title.innerText = 'Inventaris Obat UKS';
         renderGenericTable('Uks_Obat', ['nama_obat', 'stok', 'keterangan'], 'Stok Obat-obatan');
     } else if (viewId === 'sholat_dash') {
+        if (!canWriteSheet('Sholat_Absen') && !hasRoleCode('display_masjid')) return loadView('dashboard');
         title.innerText = 'Display Absensi Sholat';
         if (subtitle) subtitle.innerText = 'Khusus Siswa Beragama Islam • Google TV Mode';
         renderSholatScannerUI();
     } else if (viewId === 'sholat_jadwal') {
+        if (!canWriteSheet('Sholat_Jadwal')) return loadView('dashboard');
         title.innerText = 'Jadwal & Sesi Sholat';
         renderGenericTable('Sholat_Jadwal', ['hari', 'nama_sesi', 'jam_mulai', 'jam_selesai', 'kelas_target', 'nama_imam'], 'Jadwal Sesi Per Hari');
     } else if (viewId === 'sholat_izin') {
-        if (currentUser.role === 'Siswa' && (!isAgamaIslam(currentUser.agama) || (currentUser.jk && currentUser.jk !== 'Perempuan'))) {
+        if (isSiswaOnly() && (!isAgamaIslam(currentUser.agama) || (currentUser.jk && !isPerempuan(currentUser.jk)))) {
             Swal.fire('Akses Ditolak', 'Menu Izin Berhalangan Sholat hanya untuk siswi beragama Islam.', 'warning');
-            loadView('dashboard'); return;
+            return loadView('dashboard');
         }
         title.innerText = 'Izin Berhalangan Sholat';
         renderGenericTable('Sholat_Izin', ['nis', 'nama', 'kelas', 'tgl_mulai', 'tgl_selesai', 'keterangan', 'status'], 'Daftar Izin Siswi Islam');
     } else if (viewId === 'sholat_rekap') {
-        if (currentUser.role === 'Siswa' && !isAgamaIslam(currentUser.agama)) {
+        if (isSiswaOnly() && !isAgamaIslam(currentUser.agama)) {
             Swal.fire('Akses Ditolak', 'Menu Absensi Sholat hanya diperuntukkan bagi siswa beragama Islam.', 'warning');
-            loadView('dashboard'); return;
+            return loadView('dashboard');
         }
         sholatRekapMode = window._openRekapInStatsTab ? 'stats' : 'table';
         window._openRekapInStatsTab = false;
@@ -2534,9 +3707,9 @@ function loadView(viewId, collapseId = null) {
         title.innerText = 'Pengajuan Izin Pulang';
         renderGenericTable('Izin_Pulang', ['nis', 'nama', 'kelas', 'alasan', 'tgl_pengajuan', 'jam_mulai', 'status_approval'], 'Antrean Izin Pulang');
     } else if (viewId === 'izin_dispensasi') {
-        if (currentUser.role !== 'Super Admin' && currentUser.role !== 'Admin Izin') {
-            Swal.fire('Akses Ditolak', 'Menu Kelola Dispensasi hanya dapat diakses oleh Super Admin dan Admin Izin.', 'warning');
-            loadView('dashboard'); return;
+        if (!canWriteSheet('Izin_Dispensasi')) {
+            Swal.fire('Akses Ditolak', 'Menu Kelola Dispensasi hanya dapat diakses oleh Super Admin, Admin, Staff, Tatib, Petugas, dan Admin Izin.', 'warning');
+            return loadView('dashboard');
         }
         title.innerText = 'Kelola Dispensasi';
         renderGenericTable('Izin_Dispensasi', ['nis', 'nama', 'kelas', 'kategori_dispensasi', 'tgl_mulai', 'tgl_selesai', 'keterangan', 'status_dispensasi'], 'Dispensasi Khusus Sekolah');
@@ -2544,9 +3717,14 @@ function loadView(viewId, collapseId = null) {
         title.innerText = 'Riwayat Izin Pulang';
         renderGenericTable('Izin_Pulang', ['nis', 'nama', 'kelas', 'alasan', 'tgl_pengajuan', 'jam_mulai', 'status_approval'], 'Histori Izin Pulang');
     } else if (viewId === 'setting_akun') {
+        if (!isSuperAdmin()) {
+            Swal.fire('Akses Ditolak', 'Kelola Akun hanya untuk Super Admin.', 'warning');
+            return loadView('dashboard');
+        }
         title.innerText = 'Kelola Akun';
-        renderGenericTable('Users', ['username', 'password', 'role', 'nama'], 'Data Pengguna SSC');
+        renderGenericTable('Users', ['username', 'password', 'role', 'nama'], 'Data Pengguna SSC (SSO Pusat)');
     } else if (viewId === 'setting_logo') {
+        if (!canWriteSheet('App_Settings')) return loadView('dashboard');
         title.innerText = 'Pengaturan Logo';
         if (subtitle) subtitle.innerText = 'Ganti logo aplikasi & cetak dokumen';
         content.innerHTML = `<div class="row justify-content-center pt-2"><div class="col-md-6"><div class="inner-card text-center py-4 shadow-sm" style="border-top:3px solid var(--primary-bright);"><h6 class="fw-bold text-dark mb-3">Ubah Logo Aplikasi</h6><img id="logoPreview" src="${escapeHtml(getCurrentLogoSrc())}" class="mb-3 rounded border p-2" style="width:120px; height:120px; object-fit:contain; border-style:dashed !important;"><div class="mb-3 text-start px-md-4"><label class="form-label small fw-semibold text-secondary">Pilih Gambar (PNG / JPG)</label><input class="form-control bg-light" type="file" id="logoInput" accept="image/png, image/jpeg, image/jpg"></div><div class="d-flex justify-content-center gap-2"><button class="btn btn-primary px-4" onclick="handleUploadLogo()"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Simpan Logo</button><button class="btn btn-outline-secondary px-3" onclick="resetDefaultLogo()"><i class="fa-solid fa-rotate-left me-1"></i>Default</button></div></div></div></div>`;
@@ -2572,7 +3750,7 @@ function getPresetDateRange(preset) {
 
 function renderDashboardView() {
     const content = document.getElementById('mainContent');
-    if (currentUser.role === 'Siswa') {
+    if (isSiswaOnly()) {
         content.innerHTML = `<div class="dashboard-compact">
             <div class="inner-card shadow-sm border-top border-primary border-4 py-2 px-3 mb-2 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
                 <div class="d-flex align-items-center gap-3 text-center text-md-start">
@@ -2646,8 +3824,8 @@ function renderDashboardView() {
         </div>
         <div class="row g-2 mb-2" id="adminStatsGrid"><div class="col-12 text-center py-4"><div class="spinner-border text-primary"></div></div></div>
         <div class="compact-info-strip">
-            <span><i class="fa-solid fa-server text-success me-1"></i><b>Status:</b> ${isPreviewMode() ? 'Mode Preview Lokal (Simulasi — isi kunci Supabase untuk database asli)' : 'Terhubung dengan GitHub Pages + Supabase (PostgreSQL)'}</span>
-            <span class="badge bg-primary bg-opacity-10 text-primary">14 Tabel Terintegrasi</span>
+            <span><i class="fa-solid fa-server text-success me-1"></i><b>Status:</b> ${isPreviewMode() ? 'Mode Preview Lokal (Simulasi — isi kunci Supabase untuk database asli)' : 'Terhubung Supabase Pusat + Portal SSO SMAN 9 Surabaya'}</span>
+            <span class="badge bg-primary bg-opacity-10 text-primary">${escapeHtml(currentUser.role)}</span>
         </div>
     </div>`;
     fetchAdminDashboard('', '', '');
@@ -2813,7 +3991,6 @@ window.downloadImportTemplateExcel = function(sheetName) {
     const sample = getTemplateSampleRow(sheetName);
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.aoa_to_sheet([cols, cols.map(c => sample[c] !== undefined ? sample[c] : '')]);
-    // Format teks untuk kolom kode agar angka 0 di depan tidak terpotong Excel
     cols.forEach((c, ci) => {
         if (TEXT_SAFE_COLS.has(c)) {
             const addr = XLSX.utils.encode_cell({ r: 1, c: ci });
@@ -2888,11 +4065,11 @@ function importDataExcel(event, sheetName) {
             const jsonData = XLSX.utils.sheet_to_json(ws, { defval: '', raw: false });
             if (jsonData.length === 0) { event.target.value = ''; return notifyError('File Kosong', 'File tidak memiliki baris data.'); }
             const pkNote = sheetName === 'Siswa'
-                ? 'Pencocokan update otomatis berdasarkan <b>NIS</b> (kolom id/tgl pendaftaran/tgl akhir berlaku lama diabaikan).'
-                : 'ID yang sudah ada akan <b>diupdate</b>; ID kosong/baru akan <b>ditambahkan</b>.';
+                ? 'Pencocokan update otomatis berdasarkan <b>NIS</b> (sel kosong &amp; kolom e-Kesiswaan/SIPENA9 lain tetap aman dengan Safe Merge).'
+                : 'ID/kode yang sudah ada akan <b>diupdate</b>; baris baru akan <b>ditambahkan</b>.';
             Swal.fire({
                 title: `Impor ${jsonData.length} baris ke ${sheetName}?`,
-                html: `<div class="small">${pkNote}<br><br><b>Catatan:</b> Saat update data lama, pastikan seluruh kolom ikut terisi agar tidak tertimpa kosong.</div>`,
+                html: `<div class="small">${pkNote}</div>`,
                 icon: 'question', showCancelButton: true, confirmButtonText: 'Upload & Proses', cancelButtonText: 'Batal', confirmButtonColor: '#15803d'
             }).then(res => {
                 if (res.isConfirmed) {
@@ -2969,7 +4146,6 @@ function openPrintWindow(options) {
     const html = buildPrintHtmlDocument(options);
     const win = window.open('', '_blank', 'width=1024,height=740');
     if (win) { win.document.open(); win.document.write(html); win.document.close(); return; }
-    // Fallback modal jika pop-up diblokir oleh iframe Preview
     Swal.fire({
         title: options.title || 'Pratinjau Cetak',
         html: `<div class="text-end mb-2"><button type="button" class="btn btn-sm btn-primary" onclick="const f=document.getElementById('sscPrintFrame');if(f&&f.contentWindow)f.contentWindow.print();"><i class="fa-solid fa-print me-1"></i>Cetak Sekarang</button></div><iframe id="sscPrintFrame" style="width:100%;height:65vh;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></iframe>`,
@@ -3062,10 +4238,11 @@ function updateCollapsedFilterMeta(sheetName) {
     el.innerHTML = sum !== 'Semua Data' ? `<span class="badge bg-primary bg-opacity-10 text-primary px-2 py-0" style="font-size:0.64rem;">${escapeHtml(sum)}</span>` : '<span>Semua Data</span>';
 }
 
-function buildActionCardHtml(sheetName, title, canAdd, isAdmin, columns) {
+function buildActionCardHtml(sheetName, title, canAdd, canWrite, columns) {
     const safeTitle = escJsAttr(title);
     const isPerpusBuku = sheetName === 'Perpus_Buku';
     const isSholatRekap = sheetName === 'Sholat_Absen';
+    const isUsersLive = sheetName === 'Users' && isLiveSupabase();
     const isFullData = document.body.classList.contains('data-fullscreen-mode');
     const allCols = columns || window.currentTableCols || TABLE_DEFINITIONS[sheetName] || [];
     const hiddenSet = getHiddenCols(sheetName);
@@ -3081,7 +4258,7 @@ function buildActionCardHtml(sheetName, title, canAdd, isAdmin, columns) {
                 <div class="panel-collapse-quick-row" onclick="event.stopPropagation()">
                     <button type="button" class="panel-mini-btn" onclick="toggleDataFullscreenMode()" title="Full Layar"><i class="fa-solid ${isFullData ? 'fa-compress' : 'fa-expand'}"></i></button>
                     <button type="button" class="panel-mini-btn" onclick="${statClick}" title="Statistik"><i class="fa-solid fa-chart-line"></i></button>
-                    ${canAdd ? `<button type="button" class="panel-mini-btn mini-add" onclick="openModal('${sheetName}', '${escJsAttr(window.currentPendingColsStr || '')}')"><i class="fa-solid fa-plus"></i><span>${isAdmin ? 'Tambah' : 'Ajukan'}</span></button>` : ''}
+                    ${canAdd && !isUsersLive ? `<button type="button" class="panel-mini-btn mini-add" onclick="openModal('${sheetName}', '${escJsAttr(window.currentPendingColsStr || '')}')"><i class="fa-solid fa-plus"></i><span>${canWrite ? 'Tambah' : 'Ajukan'}</span></button>` : ''}
                 </div>
                 <span class="panel-toggle-arrow-btn" title="Buka / Tutup Panel"><i class="fa-solid fa-chevron-up"></i></span>
             </div>
@@ -3089,7 +4266,7 @@ function buildActionCardHtml(sheetName, title, canAdd, isAdmin, columns) {
         <div class="action-card-bar">
             <button type="button" id="btnDataFullscreen" class="ref-btn ref-btn-icon ${isFullData ? 'active' : ''}" onclick="toggleDataFullscreenMode()" title="Tampilan Data Full Layar"><i class="fa-solid ${isFullData ? 'fa-compress' : 'fa-expand'}"></i></button>
             <button type="button" class="ref-btn ref-btn-stat" onclick="${statClick}"><i class="fa-solid fa-chart-line"></i><span>Statistik</span></button>
-            ${isAdmin && isPerpusBuku ? `<div class="dropdown d-inline-block"><button type="button" class="ref-btn ref-btn-barcode dropdown-toggle" data-bs-toggle="dropdown"><i class="fa-solid fa-barcode"></i><span>Barcode</span></button><ul class="dropdown-menu shadow border-0 py-1"><li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="printSelectedBookBarcodes()"><i class="fa-solid fa-check-double text-primary me-2"></i>Cetak Terpilih (<span id="selectedBarcodeCount">0</span>)</a></li><li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="printAllBookBarcodes()"><i class="fa-solid fa-barcode text-dark me-2"></i>Cetak Semua Barcode</a></li></ul></div>` : ''}
+            ${canWrite && isPerpusBuku ? `<div class="dropdown d-inline-block"><button type="button" class="ref-btn ref-btn-barcode dropdown-toggle" data-bs-toggle="dropdown"><i class="fa-solid fa-barcode"></i><span>Barcode</span></button><ul class="dropdown-menu shadow border-0 py-1"><li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="printSelectedBookBarcodes()"><i class="fa-solid fa-check-double text-primary me-2"></i>Cetak Terpilih (<span id="selectedBarcodeCount">0</span>)</a></li><li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="printAllBookBarcodes()"><i class="fa-solid fa-barcode text-dark me-2"></i>Cetak Semua Barcode</a></li></ul></div>` : ''}
             <div class="dropdown d-inline-block">
                 <button type="button" class="ref-btn ref-btn-col dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside"><i class="fa-solid fa-table-columns"></i><span>Tampil Kolom <small id="hiddenColsCountBadge" class="fw-normal">${hiddenSet.size > 0 ? `(${hiddenSet.size} sembunyi)` : ''}</small></span></button>
                 <div class="dropdown-menu col-toggle-menu shadow border-0">
@@ -3098,25 +4275,26 @@ function buildActionCardHtml(sheetName, title, canAdd, isAdmin, columns) {
                     <div class="px-2 pt-1 mt-1 border-top text-muted" style="font-size:0.65rem;">Ekspor &amp; Cetak tetap lengkap.</div>
                 </div>
             </div>
-            ${isAdmin ? `<div class="dropdown d-inline-block"><button type="button" class="ref-btn ref-btn-template dropdown-toggle" data-bs-toggle="dropdown"><i class="fa-solid fa-file-excel excel-ico"></i><span>Format &amp; Template</span></button><ul class="dropdown-menu shadow border-0 py-1"><li><h6 class="dropdown-header py-1 px-3" style="font-size:0.66rem;">DOWNLOAD TEMPLATE IMPOR</h6></li><li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="downloadImportTemplateExcel('${sheetName}')"><i class="fa-solid fa-file-excel text-success me-2"></i>Template Excel (.xlsx) + Petunjuk</a></li><li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="downloadImportTemplateCsv('${sheetName}')"><i class="fa-solid fa-file-csv text-info me-2"></i>Template CSV (.csv)</a></li></ul></div>
+            ${canWrite && !isUsersLive ? `<div class="dropdown d-inline-block"><button type="button" class="ref-btn ref-btn-template dropdown-toggle" data-bs-toggle="dropdown"><i class="fa-solid fa-file-excel excel-ico"></i><span>Format &amp; Template</span></button><ul class="dropdown-menu shadow border-0 py-1"><li><h6 class="dropdown-header py-1 px-3" style="font-size:0.66rem;">DOWNLOAD TEMPLATE IMPOR</h6></li><li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="downloadImportTemplateExcel('${sheetName}')"><i class="fa-solid fa-file-excel text-success me-2"></i>Template Excel (.xlsx) + Petunjuk</a></li><li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="downloadImportTemplateCsv('${sheetName}')"><i class="fa-solid fa-file-csv text-info me-2"></i>Template CSV (.csv)</a></li></ul></div>
             <button type="button" class="ref-btn ref-btn-import" onclick="document.getElementById('importExcelFile').click()"><i class="fa-solid fa-file-import"></i><span>Import</span></button>
             <input type="file" id="importExcelFile" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importDataExcel(event, '${sheetName}')">` : ''}
-            ${canAdd ? `<button type="button" class="ref-btn ref-btn-add" onclick="openModal('${sheetName}', '${escJsAttr(window.currentPendingColsStr || '')}')"><i class="fa-solid fa-plus"></i><span>${isAdmin ? 'Tambah' : 'Ajukan'}</span></button>` : ''}
+            ${canAdd && !isUsersLive ? `<button type="button" class="ref-btn ref-btn-add" onclick="openModal('${sheetName}', '${escJsAttr(window.currentPendingColsStr || '')}')"><i class="fa-solid fa-plus"></i><span>${canWrite ? 'Tambah' : 'Ajukan'}</span></button>` : ''}
+            ${isUsersLive || (sheetName === 'Siswa' && !canWrite) ? `<a href="${escapeHtml(getPortalUrl())}" class="ref-btn ref-btn-add js-portal-link"><i class="fa-solid fa-database"></i><span>Kelola di Portal SSO</span></a>` : ''}
             <div class="dropdown d-inline-block">
                 <button type="button" class="ref-btn ref-btn-export dropdown-toggle" data-bs-toggle="dropdown"><i class="fa-solid fa-download"></i><span>Export</span></button>
                 <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-1">
                     <li><a class="dropdown-item py-1 fw-medium" href="javascript:void(0)" onclick="printTableData('${sheetName}', '${safeTitle}')"><i class="fa-solid fa-print text-dark me-2"></i>Cetak Dokumen (Filter Aktif)</a></li>
                     <li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="previewGlobalData('${sheetName}')"><i class="fa-solid fa-eye text-primary me-2"></i>Preview Semua Data</a></li>
-                    ${isAdmin ? `<li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="exportDataExcel('${sheetName}')"><i class="fa-solid fa-file-excel text-success me-2"></i>Download Excel (.xlsx)</a></li>` : ''}
+                    ${canWrite || isWaliOnly() ? `<li><a class="dropdown-item py-1" href="javascript:void(0)" onclick="exportDataExcel('${sheetName}')"><i class="fa-solid fa-file-excel text-success me-2"></i>Download Excel (.xlsx)</a></li>` : ''}
                 </ul>
             </div>
         </div>
     </div>`;
 }
 
-function buildFilterCardHtml(sheetName, isAdmin) {
-    const showKelas = isAdmin && sheetName !== 'Uks_Obat' && sheetName !== 'Users';
-    const showAgama = isAdmin && sheetName === 'Siswa';
+function buildFilterCardHtml(sheetName, showAdminFilters) {
+    const showKelas = showAdminFilters && sheetName !== 'Uks_Obat' && sheetName !== 'Users';
+    const showAgama = showAdminFilters && sheetName === 'Siswa';
     const showHari = sheetName === 'Sholat_Jadwal';
     const showDate = Boolean(TABLE_DATE_COLUMN_MAP[sheetName]);
     const yr = new Date().getFullYear();
@@ -3171,7 +4349,7 @@ function buildBulkActionBarHtml(sheetName) {
             <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:0.72rem;" onclick="selectAllFilteredRows('${sheetName}')">Pilih Semua Filter</button>
             <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size:0.72rem;" onclick="clearSelectedRows('${sheetName}')">Batal Tandai</button>
             ${isPerpusBuku ? `<button type="button" class="btn btn-sm btn-dark py-0 px-2" style="font-size:0.72rem;" onclick="printSelectedBookBarcodes()"><i class="fa-solid fa-barcode me-1"></i>Barcode</button>` : ''}
-            <button type="button" class="btn btn-sm btn-danger py-0 px-2" style="font-size:0.72rem;" onclick="handleBulkDelete('${sheetName}')"><i class="fa-solid fa-trash-can me-1"></i>Hapus Terpilih</button>
+            <button type="button" class="btn btn-sm btn-danger py-0 px-2" style="font-size:0.72rem;" onclick="handleBulkDelete('${sheetName}')"><i class="fa-solid fa-trash-can me-1"></i>${sheetName === 'Users' && isLiveSupabase() ? 'Cabut Role' : 'Hapus Terpilih'}</button>
         </div>
     </div>`;
 }
@@ -3287,12 +4465,13 @@ function renderGenericTable(sheetName, columns, title) {
     window.currentPendingColsStr = columns.join(',');
     if (sheetName === 'Sholat_Absen') sholatStatsSesiFilter = '';
 
-    const sub = document.getElementById('pageSubtitle');
-    if (sub) sub.innerText = `${title}${sheetName === 'Siswa' ? ' • Kunci Utama: NIS' : ` • ${sheetName}`}`;
-
-    const isAdmin = currentUser && currentUser.role !== 'Siswa';
+    const canWrite = canWriteSheet(sheetName);
+    const canAdd = canAddOnSheet(sheetName);
+    const showAdminFilters = isAnyStaffRole() || isWaliOnly();
     const isSholatRekap = sheetName === 'Sholat_Absen';
-    const canAdd = isAdmin || ['Izin_Pulang', 'Sholat_Izin', 'Perpus_Kunjungan'].includes(sheetName);
+
+    const sub = document.getElementById('pageSubtitle');
+    if (sub) sub.innerText = `${title}${sheetName === 'Siswa' ? ' • Kunci Utama: NIS' : ` • ${sheetName}`}${!canWrite && showAdminFilters ? ' (Mode Baca)' : ''}`;
 
     const rekapTabsHtml = isSholatRekap ? `<div class="rekap-mode-tabs">
         <div class="rekap-tab-group">
@@ -3304,7 +4483,7 @@ function renderGenericTable(sheetName, columns, title) {
         </div>
     </div>` : '';
 
-    const quickKunjHtml = (isAdmin && sheetName === 'Perpus_Kunjungan') ? `<div class="compact-info-strip">
+    const quickKunjHtml = (canWrite && sheetName === 'Perpus_Kunjungan') ? `<div class="compact-info-strip">
         <span class="fw-bold"><i class="fa-solid fa-id-card-clip me-1"></i>Kunjungan Cepat:</span>
         <div class="d-flex flex-wrap gap-1 align-items-center flex-grow-1 justify-content-end">
             <select id="quickKunjTujuan" class="form-select form-select-sm" style="max-width:210px;">${TUJUAN_KUNJUNGAN_LIST.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}</select>
@@ -3318,14 +4497,24 @@ function renderGenericTable(sheetName, columns, title) {
         <span><i class="fa-solid fa-shield-halved me-1"></i><b>Fungsi Dispensasi:</b> Siswa berstatus <b>Aktif</b> di sini otomatis ditandai <b>Dispensasi Sekolah (Tanpa Konfirmasi)</b> pada menu Izin Pulang.</span>
     </div>` : '';
 
+    const usersInfoHtml = (sheetName === 'Users' && isLiveSupabase()) ? `<div class="compact-info-strip">
+        <span><i class="fa-solid fa-link me-1"></i><b>Terpusat SSO:</b> Akun login, password &amp; multi-role dikelola penuh di <b>Portal SSO &rarr; Akun &amp; Role</b>. Di sini Anda dapat melihat akun aktif SSC, mengedit identitas, atau mencabut role <code>smart-school-card</code>.</span>
+    </div>` : '';
+
+    const waliScopeBanner = (isWaliOnly() && Array.isArray(currentUser?.kelasScopes) && currentUser.kelasScopes.length > 0)
+        ? `<div class="compact-info-strip"><span><i class="fa-solid fa-chalkboard-user me-1"></i><b>Mode Wali Kelas:</b> Menampilkan data khusus kelas binaan Anda (<b>${escapeHtml(currentUser.kelasScopes.join(', '))}</b>) secara <i>read-only</i>.</span></div>`
+        : '';
+
     document.getElementById('mainContent').innerHTML = `
         ${quickKunjHtml}
         ${dispInfoHtml}
+        ${usersInfoHtml}
+        ${waliScopeBanner}
         ${rekapTabsHtml}
-        ${buildActionCardHtml(sheetName, title, canAdd, isAdmin, columns)}
-        ${buildFilterCardHtml(sheetName, isAdmin)}
+        ${buildActionCardHtml(sheetName, title, canAdd, canWrite, columns)}
+        ${buildFilterCardHtml(sheetName, showAdminFilters)}
         <div id="tableViewportCard" class="inner-card table-viewport-card shadow-sm" style="${isSholatRekap && sholatRekapMode === 'stats' ? 'display:none;' : ''}">
-            ${buildBulkActionBarHtml(sheetName)}
+            ${canWrite ? buildBulkActionBarHtml(sheetName) : ''}
             <div class="table-scroll-box" id="tableContainer"><div class="text-center py-5"><div class="spinner-border text-primary"></div></div></div>
             <div class="table-pagination-bar" id="tablePaginationBar"></div>
         </div>
@@ -3356,12 +4545,13 @@ function fetchData(sheetName, columns) {
 }
 
 function buildTable(data, columns, sheetName) {
-    const isAdmin = currentUser && currentUser.role !== 'Siswa';
+    const canWrite = canWriteSheet(sheetName);
     const hiddenSet = getHiddenCols(sheetName);
     const visCols = columns.filter(c => !hiddenSet.has(c));
     const displayCols = visCols.length > 0 ? visCols : columns;
     const isPerpusBuku = sheetName === 'Perpus_Buku';
-    const isIzinPulangAdmin = sheetName === 'Izin_Pulang' && isAdmin;
+    const isIzinPulangStaff = sheetName === 'Izin_Pulang' && (isAnyStaffRole() || isWaliOnly()) && canReadSheet('Izin_Dispensasi');
+    const isUsersLive = sheetName === 'Users' && isLiveSupabase();
 
     const totalRows = data.length;
     const rawPageSize = tableFilterState.pageSize;
@@ -3375,16 +4565,16 @@ function buildTable(data, columns, sheetName) {
     const allPageChecked = pageRows.length > 0 && pageRows.every(r => window.selectedRowIds.has(getRowPk(r, sheetName)));
 
     let html = `<table class="table table-compact table-hover mb-0"><thead><tr>`;
-    if (isAdmin) html += `<th style="width:32px;" class="text-center"><input type="checkbox" class="form-check-input" ${allPageChecked ? 'checked' : ''} onchange="toggleSelectAllOnPage(this.checked, '${sheetName}')"></th>`;
+    if (canWrite) html += `<th style="width:32px;" class="text-center"><input type="checkbox" class="form-check-input" ${allPageChecked ? 'checked' : ''} onchange="toggleSelectAllOnPage(this.checked, '${sheetName}')"></th>`;
     html += `<th style="width:36px;" class="text-center">NO</th>`;
     displayCols.forEach(c => { html += `<th>${escapeHtml(getColumnLabel(c))}</th>`; });
     if (isPerpusBuku) html += `<th>STATUS STOK</th>`;
-    if (isIzinPulangAdmin) html += `<th>DISPENSASI</th>`;
-    if (isAdmin) html += `<th class="text-center sticky-action-col" style="width:132px;">AKSI</th>`;
+    if (isIzinPulangStaff) html += `<th>DISPENSASI</th>`;
+    if (canWrite) html += `<th class="text-center sticky-action-col" style="width:132px;">AKSI</th>`;
     html += `</tr></thead><tbody>`;
 
     if (pageRows.length === 0) {
-        const span = displayCols.length + 1 + (isAdmin ? 2 : 0) + (isPerpusBuku ? 1 : 0) + (isIzinPulangAdmin ? 1 : 0);
+        const span = displayCols.length + 1 + (canWrite ? 2 : 0) + (isPerpusBuku ? 1 : 0) + (isIzinPulangStaff ? 1 : 0);
         html += `<tr><td colspan="${span}" class="text-center text-muted py-5">Tidak ada data yang cocok dengan filter saat ini.</td></tr>`;
     } else {
         pageRows.forEach((row, localIdx) => {
@@ -3392,7 +4582,7 @@ function buildTable(data, columns, sheetName) {
             const pk = getRowPk(row, sheetName);
             const checked = window.selectedRowIds.has(pk);
             html += `<tr class="${checked ? 'row-selected' : ''}">`;
-            if (isAdmin) html += `<td class="text-center"><input type="checkbox" class="form-check-input row-select-cb" ${checked ? 'checked' : ''} onchange="toggleRowSelection('${escJsAttr(pk)}', this.checked, '${sheetName}')"></td>`;
+            if (canWrite) html += `<td class="text-center"><input type="checkbox" class="form-check-input row-select-cb" ${checked ? 'checked' : ''} onchange="toggleRowSelection('${escJsAttr(pk)}', this.checked, '${sheetName}')"></td>`;
             html += `<td class="text-center text-muted">${gIdx + 1}</td>`;
 
             displayCols.forEach(col => {
@@ -3416,7 +4606,7 @@ function buildTable(data, columns, sheetName) {
                 } else if (col === 'hari' && sheetName === 'Sholat_Jadwal') {
                     html += `<td><span class="badge bg-primary bg-opacity-10 text-primary">${escapeHtml(val)}</span></td>`;
                 } else if (col === 'password' && sheetName === 'Users') {
-                    html += `<td class="text-muted">••••••</td>`;
+                    html += `<td class="text-muted">${isUsersLive ? '•••••• (SSO)' : '••••••'}</td>`;
                 } else {
                     const disp = val.length > 44 && !col.includes('tanggal') && !col.includes('waktu') ? val.slice(0, 41) + '…' : val;
                     html += `<td title="${escapeHtml(val)}">${escapeHtml(disp)}</td>`;
@@ -3428,16 +4618,16 @@ function buildTable(data, columns, sheetName) {
                 const borrowed = row._sedang_dipinjam || 0;
                 html += `<td><span class="badge ${avail > 0 ? 'bg-success bg-opacity-10 text-success' : 'bg-danger bg-opacity-10 text-danger'}">Sisa: ${avail}</span>${borrowed > 0 ? ` <span class="badge bg-warning bg-opacity-25 text-dark">Dipinjam: ${borrowed}</span>` : ''}</td>`;
             }
-            if (isIzinPulangAdmin) {
+            if (isIzinPulangStaff) {
                 html += row._has_dispensasi
                     ? `<td style="line-height:1.15;"><span class="badge bg-primary bg-opacity-10 text-primary"><i class="fa-solid fa-shield-halved me-1"></i>${escapeHtml(row._dispensasi_info.kategori_dispensasi)}</span><div class="text-success fw-semibold" style="font-size:0.64rem;">Tanpa konfirmasi sekolah</div></td>`
                     : `<td><span class="badge bg-light text-muted border">Reguler</span></td>`;
             }
-            if (isAdmin) {
+            if (canWrite) {
                 const extraBc = isPerpusBuku ? `<button type="button" class="btn btn-light border action-icon-btn text-dark" onclick="printSingleBookBarcode(${gIdx})" title="Cetak Barcode"><i class="fa-solid fa-barcode"></i></button>` : '';
                 const extraLoan = (sheetName === 'Perpus_Sirkulasi' && isLoanActiveStatus(row.status)) ? `<button type="button" class="btn btn-light border action-icon-btn text-success" onclick="aksiCepatSirkulasi('${escJsAttr(pk)}','kembali')" title="Kembalikan"><i class="fa-solid fa-check"></i></button>` : '';
                 const extraIzin = (sheetName === 'Izin_Pulang' && !normStr(row.status_approval).includes('setuju')) ? `<button type="button" class="btn btn-light border action-icon-btn text-success" onclick="aksiCepatApproveIzin('${escJsAttr(pk)}',${gIdx})" title="Setujui Cepat"><i class="fa-solid fa-check"></i></button>` : '';
-                html += `<td class="text-center sticky-action-col">${extraBc}${extraLoan}${extraIzin}<button type="button" class="btn btn-light border action-icon-btn text-info" onclick="previewRowByIndex(${gIdx},'${sheetName}')" title="Detail"><i class="fa-solid fa-eye"></i></button><button type="button" class="btn btn-light border action-icon-btn text-primary" onclick="editRowByIndex('${sheetName}','${escJsAttr(columns.join(','))}',${gIdx})" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button><button type="button" class="btn btn-light border action-icon-btn text-danger" onclick="hapusData('${sheetName}','${escJsAttr(pk)}')" title="Hapus"><i class="fa-solid fa-trash-can"></i></button></td>`;
+                html += `<td class="text-center sticky-action-col">${extraBc}${extraLoan}${extraIzin}<button type="button" class="btn btn-light border action-icon-btn text-info" onclick="previewRowByIndex(${gIdx},'${sheetName}')" title="Detail"><i class="fa-solid fa-eye"></i></button><button type="button" class="btn btn-light border action-icon-btn text-primary" onclick="editRowByIndex('${sheetName}','${escJsAttr(columns.join(','))}',${gIdx})" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button><button type="button" class="btn btn-light border action-icon-btn text-danger" onclick="hapusData('${sheetName}','${escJsAttr(pk)}')" title="${isUsersLive ? 'Cabut Role SSC' : 'Hapus'}"><i class="fa-solid fa-trash-can"></i></button></td>`;
             }
             html += `</tr>`;
         });
@@ -3445,7 +4635,6 @@ function buildTable(data, columns, sheetName) {
     html += `</tbody></table>`;
     document.getElementById('tableContainer').innerHTML = html;
 
-    // Pagination bar
     const fromNum = totalRows === 0 ? 0 : startIdx + 1;
     const toNum = Math.min(totalRows, startIdx + pageRows.length);
     const pgBar = document.getElementById('tablePaginationBar');
@@ -3508,16 +4697,17 @@ function syncBulkBarUi() {
 function handleBulkDelete(sheetName) {
     const ids = Array.from(window.selectedRowIds);
     if (ids.length === 0) return;
+    const isUsersLive = sheetName === 'Users' && isLiveSupabase();
     Swal.fire({
-        title: `Hapus ${ids.length} data terpilih?`,
-        text: 'Tindakan ini tidak dapat dibatalkan!',
-        icon: 'warning', showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: 'Ya, Hapus Semua', cancelButtonText: 'Batal'
+        title: isUsersLive ? `Cabut akses SSC dari ${ids.length} akun?` : `Hapus ${ids.length} data terpilih?`,
+        text: isUsersLive ? 'Akun SSO & akses aplikasi lain tetap aman.' : 'Tindakan ini tidak dapat dibatalkan!',
+        icon: 'warning', showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: isUsersLive ? 'Ya, Cabut Role' : 'Ya, Hapus Semua', cancelButtonText: 'Batal'
     }).then(r => {
         if (r.isConfirmed) {
-            startLoading(`Menghapus ${ids.length} data...`);
+            startLoading(`Memproses ${ids.length} data...`);
             panggilBackend('bulkDeleteData', { sheetName, idList: ids }).then(res => {
                 endLoading();
-                if (res.success) { window.selectedRowIds.clear(); Swal.fire('Terhapus', res.message, 'success'); fetchData(sheetName, window.currentTableCols); }
+                if (res.success) { window.selectedRowIds.clear(); Swal.fire('Berhasil', res.message, 'success'); fetchData(sheetName, window.currentTableCols); }
                 else notifyError('Gagal', res.message);
             }).catch(err => { endLoading(); notifyError('Error', String(err)); });
         }
@@ -3529,8 +4719,8 @@ function openTableQuickStats(sheetName) {
     if (rows.length === 0) return Swal.fire('Statistik', 'Belum ada data sesuai filter aktif.', 'info');
     let extra = '';
     if (sheetName === 'Siswa') {
-        const l = rows.filter(r => normStr(r.jenis_kelamin).includes('laki')).length;
-        const p = rows.filter(r => normStr(r.jenis_kelamin).includes('perempuan')).length;
+        const l = rows.filter(r => isLakiLaki(r.jenis_kelamin)).length;
+        const p = rows.filter(r => isPerempuan(r.jenis_kelamin)).length;
         const islam = rows.filter(r => isAgamaIslam(r.agama)).length;
         const nonIslam = rows.filter(r => r.agama && !isAgamaIslam(r.agama)).length;
         const kosong = rows.filter(r => !String(r.agama || '').trim()).length;
@@ -3595,16 +4785,16 @@ window.editRowByIndex = function(sheetName, colsStr, idx) {
 // ==============================================================
 async function ensureSholatStatsRefs(force = false) {
     if (!force && window.sholatStatsRefs && window.sholatStatsRefs.loaded) return window.sholatStatsRefs;
-    const isAdmin = currentUser && currentUser.role !== 'Siswa';
+    const isStaffOrWali = isAnyStaffRole() || isWaliOnly();
     try {
         const tasks = [panggilBackend('getAllData', { sheetName: 'Sholat_Jadwal' }), panggilBackend('getAllData', { sheetName: 'Sholat_Izin', user: currentUser })];
-        if (isAdmin) tasks.push(panggilBackend('getAllData', { sheetName: 'Siswa' }));
+        if (isStaffOrWali) tasks.push(panggilBackend('getAllData', { sheetName: 'Siswa' }));
         const res = await Promise.all(tasks);
         const jadwal = res[0]?.success ? (res[0].data || []) : [];
         const izin = res[1]?.success ? (res[1].data || []) : [];
-        const siswa = (isAdmin && res[2]?.success) ? (res[2].data || []) : [];
+        const siswa = (isStaffOrWali && res[2]?.success) ? (res[2].data || []) : [];
         sholatSchedules = jadwal;
-        if (isAdmin && siswa.length > 0) masterKelasCache = extractSortedKelas(siswa);
+        if (isStaffOrWali && siswa.length > 0) masterKelasCache = extractSortedKelas(siswa);
         window.sholatStatsRefs = { loaded: true, jadwal, izin, siswa };
     } catch (e) {}
     return window.sholatStatsRefs;
@@ -3633,7 +4823,7 @@ function setSholatChartMetric(mode) {
 function onSholatStatsSesiChange(val) { sholatStatsSesiFilter = val || ''; renderSholatRekapStatsPanel(); }
 
 function buildSholatStatsDataModel() {
-    const isAdmin = currentUser && currentUser.role !== 'Siswa';
+    const isAdminView = isAnyStaffRole() || isWaliOnly();
     const base = Array.isArray(window.currentTableData) ? window.currentTableData : [];
     const f = (tableFilterState.sheetName === 'Sholat_Absen') ? tableFilterState : { kelas: '', startDate: '', endDate: '' };
     const refs = window.sholatStatsRefs || { jadwal: [], izin: [], siswa: [] };
@@ -3669,7 +4859,7 @@ function buildSholatStatsDataModel() {
     });
 
     let totalIslamWajib = 0, totalNonIslam = 0, totalAgamaKosong = 0, detailAgamaKosong = [];
-    if (isAdmin && Array.isArray(refs.siswa)) {
+    if (isAdminView && Array.isArray(refs.siswa)) {
         const kNorm = normStr(f.kelas);
         refs.siswa.filter(s => !kNorm || normStr(s.kelas) === kNorm).forEach(s => {
             const ag = String(s.agama || '').trim();
@@ -3708,7 +4898,7 @@ function buildSholatStatsDataModel() {
     const predikat = total === 0 ? 'Belum Ada Data' : (pctTepatAll >= 90 ? 'Sangat Baik' : (pctTepatAll >= 75 ? 'Baik' : (pctTepatAll >= 60 ? 'Cukup' : 'Perlu Pembinaan')));
 
     return {
-        isAdmin, filter: { kelas: f.kelas || '', startDate: f.startDate || '', endDate: f.endDate || '', sesi: sholatStatsSesiFilter || '' },
+        isAdmin: isAdminView, filter: { kelas: f.kelas || '', startDate: f.startDate || '', endDate: f.endDate || '', sesi: sholatStatsSesiFilter || '' },
         sesiOptions, total, totalTepat, totalTerlambat, totalBerhalangan, totalAlpha,
         pctTepatAll, pctTelatAll, pctBerAll, hariCount, avgPerHari,
         totalIslamWajib, totalNonIslam, totalAgamaKosong, detailAgamaKosong, totalIzinAktif,
@@ -4155,7 +5345,7 @@ function submitQuickKunjungan() {
 
 // ==============================================================
 // 13. DISPLAY MASJID GOOGLE TV (RFID TANPA KEYBOARD & ENTER,
-//     FILTER KELAS & CETAK LOG SESI)
+//     FILTER KELAS & CETAK LOG SESI — DUKUNG ROLE display_masjid)
 // ==============================================================
 function attachSholatTvListener() {
     if (!sholatDisplayState.listenerAttached) { window.addEventListener('keydown', handleSholatTvKeydown, true); sholatDisplayState.listenerAttached = true; }
@@ -4234,7 +5424,7 @@ function renderSholatScannerUI() {
                 <div class="fw-bold text-dark" id="activeSessionName">Memuat Sesi...</div>
                 <div class="text-muted small">Imam: <span id="activeImam">-</span></div>
                 <div class="mt-1 d-flex flex-wrap gap-1 justify-content-md-end">
-                    ${currentUser.role !== 'Display Masjid' ? `<button class="btn btn-sm ${isTv ? 'btn-primary' : 'btn-outline-primary'} py-0 px-2 rounded-pill" onclick="toggleSholatTvMode()">${isTv ? 'Mode Google TV' : 'Mode PC'}</button>` : ''}
+                    ${!isDisplayOnly() ? `<button class="btn btn-sm ${isTv ? 'btn-primary' : 'btn-outline-primary'} py-0 px-2 rounded-pill" onclick="toggleSholatTvMode()">${isTv ? 'Mode Google TV' : 'Mode PC'}</button>` : ''}
                     <button class="btn btn-sm btn-outline-secondary py-0 px-2 rounded-pill" onclick="openManualNisSholat()">Manual NIS</button>
                     <button id="btnTvFullscreen" class="btn btn-sm btn-outline-dark py-0 px-2 rounded-pill" onclick="toggleDisplayFullscreen()"><i class="fa-solid fa-expand me-1"></i>Fullscreen</button>
                 </div>
@@ -4364,11 +5554,28 @@ function openModal(sheetName, colsStr, data = null) {
     document.getElementById('formSheetName').value = sheetName;
     document.getElementById('formId').value = data ? getRowPk(data, sheetName) : '';
     const today = getLocalDateStr();
-    const isAdmin = currentUser && currentUser.role !== 'Siswa';
+    const canWrite = canWriteSheet(sheetName);
+    const isUsersLive = sheetName === 'Users' && isLiveSupabase();
     let html = '';
 
-    if (sheetName === 'Izin_Pulang' && data && data._has_dispensasi && data._dispensasi_info && isAdmin) {
+    if (sheetName === 'Izin_Pulang' && data && data._has_dispensasi && data._dispensasi_info && canWrite) {
         html += `<div class="alert alert-success border-0 py-2 px-3 mb-2 small"><i class="fa-solid fa-shield-halved me-1"></i><b>Dispensasi Aktif (${escapeHtml(data._dispensasi_info.kategori_dispensasi)}):</b> Siswa sudah sepengetahuan sekolah — dapat langsung disetujui tanpa konfirmasi ulang.</div>`;
+    }
+
+    if (isUsersLive) {
+        html += `<div class="alert alert-info border-0 py-2 px-3 mb-2 small"><i class="fa-solid fa-info-circle me-1"></i>Password &amp; role multi-aplikasi diatur terpusat di <b>Portal SSO</b>. Form ini memperbarui identitas <code>core_akun</code>.</div>`;
+        html += `<div class="row g-2">`;
+        html += `<input type="hidden" name="_isUpdate" value="${data ? '1' : ''}">`;
+        html += `<div class="col-md-6"><label class="form-label small fw-semibold text-secondary mb-1">EMAIL / USERNAME</label><input type="text" class="form-control bg-light" value="${escapeHtml(data?.username || '')}" readonly></div>`;
+        html += `<div class="col-md-6"><label class="form-label small fw-semibold text-secondary mb-1">NAMA LENGKAP</label><input type="text" class="form-control bg-light" name="nama" value="${escapeHtml(data?.nama || '')}" required></div>`;
+        html += `<div class="col-md-6"><label class="form-label small fw-semibold text-secondary mb-1">NIP</label><input type="text" class="form-control bg-light" name="nip" value="${escapeHtml(data?.nip || '')}"></div>`;
+        html += `<div class="col-md-6"><label class="form-label small fw-semibold text-secondary mb-1">NIS (SISWA)</label><input type="text" class="form-control bg-light" name="nis" value="${escapeHtml(data?.nis || '')}"></div>`;
+        html += `<div class="col-md-6"><label class="form-label small fw-semibold text-secondary mb-1">NO. WA</label><input type="tel" class="form-control bg-light" name="no_wa" value="${escapeHtml(data?.no_wa || '')}"></div>`;
+        html += `<div class="col-md-6"><label class="form-label small fw-semibold text-secondary mb-1">JABATAN</label><input type="text" class="form-control bg-light" name="jabatan" value="${escapeHtml(data?.jabatan || '')}"></div>`;
+        html += `</div>`;
+        document.getElementById('modalBody').innerHTML = html;
+        new bootstrap.Modal(document.getElementById('globalModal')).show();
+        return;
     }
 
     html += '<div class="row g-2">';
@@ -4384,7 +5591,7 @@ function openModal(sheetName, colsStr, data = null) {
         if (!data && sheetName === 'Sholat_Izin' && col === 'status') val = 'Berhalangan';
         if (!data && sheetName === 'Perpus_Kunjungan' && col === 'waktu_kunjungan') { html += `<input type="hidden" name="waktu_kunjungan" value="">`; return; }
 
-        if (!isAdmin && ['nis', 'nama', 'kelas', 'status_approval', 'status'].includes(col)) {
+        if (!canWrite && ['nis', 'nama', 'kelas', 'status_approval', 'status'].includes(col)) {
             if (col === 'nis') val = currentUser.username;
             if (col === 'nama') val = currentUser.nama;
             if (col === 'kelas') val = currentUser.kelas || '';
@@ -4401,9 +5608,9 @@ function openModal(sheetName, colsStr, data = null) {
             const dlOpts = (cachedPerpusBooks || []).map(b => `<option value="${escapeHtml(b.no_induk || b.id)}">${escapeHtml(b.judul_buku)} (Sisa: ${b._stok_tersedia !== undefined ? b._stok_tersedia : b.jumlah_buku})</option>`).join('');
             html += `<div class="col-md-6">${lbl}<input type="text" list="perpusBukuDatalist" class="form-control bg-light" name="id_buku" value="${escapeHtml(val)}" placeholder="Scan barcode buku atau pilih..." oninput="onSelectBookCodeInModal(this.value)" required><datalist id="perpusBukuDatalist">${dlOpts}</datalist></div>`;
         } else if (col === 'jenis_kelamin') {
-            html += `<div class="col-md-6">${lbl}<select class="form-select bg-light" name="jenis_kelamin"><option value="Laki-laki" ${normStr(val) === 'laki-laki' ? 'selected' : ''}>Laki-laki</option><option value="Perempuan" ${normStr(val) === 'perempuan' ? 'selected' : ''}>Perempuan</option></select></div>`;
+            html += `<div class="col-md-6">${lbl}<select class="form-select bg-light" name="jenis_kelamin"><option value="Laki-laki" ${isLakiLaki(val) ? 'selected' : ''}>Laki-laki</option><option value="Perempuan" ${isPerempuan(val) ? 'selected' : ''}>Perempuan</option></select></div>`;
         } else if (col === 'role') {
-            html += `<div class="col-md-6">${lbl}<select class="form-select bg-light" name="role">${['Super Admin','Admin Perpus','Admin UKS','Admin Sholat','Admin Izin','Display Masjid','Siswa'].map(r => `<option value="${r}" ${val === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>`;
+            html += `<div class="col-md-6">${lbl}<select class="form-select bg-light" name="role">${['Super Admin','Admin Perpus','Admin UKS','Admin Sholat','Admin Izin','Display Masjid','Wali Kelas','Siswa'].map(r => `<option value="${r}" ${val === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>`;
         } else if (col === 'tujuan_kunjungan') {
             html += `<div class="col-12">${lbl}<select class="form-select bg-light" name="tujuan_kunjungan" required>${TUJUAN_KUNJUNGAN_LIST.map(t => `<option value="${escapeHtml(t)}" ${val === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select></div>`;
         } else if (col === 'kategori_dispensasi') {
@@ -4459,12 +5666,17 @@ function handleFormSubmit(e) {
 }
 
 function hapusData(sheetName, pk) {
-    Swal.fire({ title: 'Hapus data ini?', text: 'Data yang dihapus tidak dapat dikembalikan!', icon: 'warning', showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: 'Ya, Hapus', cancelButtonText: 'Batal' }).then(r => {
+    const isUsersLive = sheetName === 'Users' && isLiveSupabase();
+    Swal.fire({
+        title: isUsersLive ? 'Cabut role Smart School Card?' : 'Hapus data ini?',
+        text: isUsersLive ? 'Akun SSO & akses aplikasi lain tidak ikut terhapus.' : 'Data yang dihapus tidak dapat dikembalikan!',
+        icon: 'warning', showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: isUsersLive ? 'Ya, Cabut' : 'Ya, Hapus', cancelButtonText: 'Batal'
+    }).then(r => {
         if (r.isConfirmed) {
             startLoading('Menghapus...');
             panggilBackend('deleteData', { sheetName, id: pk }).then(res => {
                 endLoading();
-                if (res.success) { window.selectedRowIds.delete(pk); Swal.fire('Terhapus', res.message, 'success'); fetchData(sheetName, window.currentTableCols); }
+                if (res.success) { window.selectedRowIds.delete(pk); Swal.fire('Berhasil', res.message, 'success'); fetchData(sheetName, window.currentTableCols); }
                 else notifyError('Gagal', res.message);
             });
         }
